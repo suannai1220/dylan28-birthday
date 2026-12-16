@@ -219,12 +219,12 @@
 
     /* 2.2秒缓慢阻尼降落 */
     .receipt-stage {
-      transition: transform 2600ms cubic-bezier(0.22, 0.88, 0.36, 1), opacity 0.45s ease;
+      transition: transform 3200ms linear, opacity 0.45s ease;
       transform-origin: top center;
     }
     .receipt-stage.pre-feed {
-      transform: translateY(-104%);
-      opacity: 0.98;
+      transform: translateY(calc(-100% + 34px));
+      opacity: 1;
       transition: none;
     }
     .receipt-stage.flying-to-spike {
@@ -1121,6 +1121,148 @@
     /**
      * ==================== 本地 Canvas 照片转热敏网点/点阵引擎 ====================
      */
+    function buildForegroundMask(data, width, height, imageLeft, imageTop, imageWidth, imageHeight) {
+      const mask = new Uint8Array(width * height);
+      const left = Math.max(0, Math.floor(imageLeft));
+      const top = Math.max(0, Math.floor(imageTop));
+      const right = Math.min(width, Math.ceil(imageLeft + imageWidth));
+      const bottom = Math.min(height, Math.ceil(imageTop + imageHeight));
+      const area = Math.max(1, (right - left) * (bottom - top));
+
+      for (let y = top; y < bottom; y += 1) {
+        for (let x = left; x < right; x += 1) {
+          mask[y * width + x] = 255;
+        }
+      }
+
+      const margin = Math.max(2, Math.round(Math.min(imageWidth, imageHeight) * 0.045));
+      const samples = [];
+      const pushSample = (x, y) => {
+        const index = (y * width + x) * 4;
+        samples.push([data[index], data[index + 1], data[index + 2]]);
+      };
+      const step = Math.max(1, Math.round(Math.min(imageWidth, imageHeight) / 90));
+      for (let x = left + margin; x < right - margin; x += step) {
+        pushSample(x, Math.min(bottom - 1, top + margin));
+        pushSample(x, Math.max(top, bottom - 1 - margin));
+      }
+      for (let y = top + margin; y < bottom - margin; y += step) {
+        pushSample(Math.min(right - 1, left + margin), y);
+        pushSample(Math.max(left, right - 1 - margin), y);
+      }
+      if (samples.length < 12) return { mask, usable: false };
+
+      const lum = (color) => 0.299 * color[0] + 0.587 * color[1] + 0.114 * color[2];
+      const sorted = samples.slice().sort((a, b) => lum(a) - lum(b));
+      const centers = [0.15, 0.5, 0.85].map((quantile) => {
+        const sample = sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * quantile))];
+        return [sample[0], sample[1], sample[2]];
+      });
+
+      for (let iteration = 0; iteration < 7; iteration += 1) {
+        const sums = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]];
+        samples.forEach((sample) => {
+          let best = 0;
+          let bestDistance = Infinity;
+          for (let c = 0; c < centers.length; c += 1) {
+            const dr = sample[0] - centers[c][0];
+            const dg = sample[1] - centers[c][1];
+            const db = sample[2] - centers[c][2];
+            const distance = dr * dr + dg * dg + db * db;
+            if (distance < bestDistance) {
+              bestDistance = distance;
+              best = c;
+            }
+          }
+          sums[best][0] += sample[0];
+          sums[best][1] += sample[1];
+          sums[best][2] += sample[2];
+          sums[best][3] += 1;
+        });
+        centers.forEach((center, index) => {
+          if (sums[index][3] > 0) {
+            center[0] = sums[index][0] / sums[index][3];
+            center[1] = sums[index][1] / sums[index][3];
+            center[2] = sums[index][2] / sums[index][3];
+          }
+        });
+      }
+
+      let squaredError = 0;
+      samples.forEach((sample) => {
+        let bestDistance = Infinity;
+        for (let c = 0; c < centers.length; c += 1) {
+          const dr = sample[0] - centers[c][0];
+          const dg = sample[1] - centers[c][1];
+          const db = sample[2] - centers[c][2];
+          bestDistance = Math.min(bestDistance, dr * dr + dg * dg + db * db);
+        }
+        squaredError += bestDistance;
+      });
+      const colorThreshold = Math.max(18, Math.sqrt(squaredError / samples.length) * 1.3 + 4);
+      const thresholdSquared = colorThreshold * colorThreshold;
+      const candidateBackground = new Uint8Array(width * height);
+
+      for (let y = top; y < bottom; y += 1) {
+        for (let x = left; x < right; x += 1) {
+          const index = y * width + x;
+          const p = index * 4;
+          let bestDistance = Infinity;
+          for (let c = 0; c < centers.length; c += 1) {
+            const dr = data[p] - centers[c][0];
+            const dg = data[p + 1] - centers[c][1];
+            const db = data[p + 2] - centers[c][2];
+            bestDistance = Math.min(bestDistance, dr * dr + dg * dg + db * db);
+          }
+          if (bestDistance <= thresholdSquared) candidateBackground[index] = 1;
+        }
+      }
+
+      const visited = new Uint8Array(width * height);
+      const queue = new Int32Array(area);
+      let head = 0;
+      let tail = 0;
+      const enqueue = (index) => {
+        if (!visited[index] && candidateBackground[index]) {
+          visited[index] = 1;
+          queue[tail] = index;
+          tail += 1;
+        }
+      };
+
+      for (let x = left; x < right; x += 1) {
+        enqueue(top * width + x);
+        enqueue((bottom - 1) * width + x);
+      }
+      for (let y = top; y < bottom; y += 1) {
+        enqueue(y * width + left);
+        enqueue(y * width + right - 1);
+      }
+
+      while (head < tail) {
+        const index = queue[head];
+        head += 1;
+        const x = index % width;
+        const y = Math.floor(index / width);
+        if (x > left) enqueue(index - 1);
+        if (x < right - 1) enqueue(index + 1);
+        if (y > top) enqueue(index - width);
+        if (y < bottom - 1) enqueue(index + width);
+      }
+
+      const backgroundRatio = tail / area;
+      if (backgroundRatio < 0.06 || backgroundRatio > 0.985) {
+        return { mask, usable: false };
+      }
+      for (let y = top; y < bottom; y += 1) {
+        for (let x = left; x < right; x += 1) {
+          const index = y * width + x;
+          if (visited[index]) mask[index] = 0;
+        }
+      }
+      return { mask, usable: true, backgroundRatio };
+    }
+
     function renderThermalPhoto(img, canvas, mode = 'halftone') {
       // 先缩略分析整张照片的明暗关系，自动判断是否属于深色背景人像
       const analysisCanvas = document.createElement('canvas');
@@ -1167,25 +1309,40 @@
       const scale = Math.min(targetW / img.width, targetH / img.height);
       const dw = img.width * scale;
       const dh = img.height * scale;
-      octx.drawImage(img, (targetW - dw) / 2, (targetH - dh) / 2, dw, dh);
+      const imageLeft = (targetW - dw) / 2;
+      const imageTop = (targetH - dh) / 2;
+      octx.drawImage(img, imageLeft, imageTop, dw, dh);
 
       const imgData = octx.getImageData(0, 0, targetW, targetH);
       const data = imgData.data;
       const gray = new Float32Array(targetW * targetH);
-      const histogram = new Uint32Array(256);
+      const totalPixels = targetW * targetH;
+      const {
+        mask: subjectMask,
+        usable: subjectMaskUsable,
+        backgroundRatio: detectedBackgroundRatio
+      } = buildForegroundMask(
+        data, targetW, targetH, imageLeft, imageTop, dw, dh
+      );
 
-      for (let i = 0; i < targetW * targetH; i++) {
+      for (let i = 0; i < totalPixels; i++) {
         const l = Math.max(0, Math.min(255, Math.round(
           0.299 * data[i * 4] + 0.587 * data[i * 4 + 1] + 0.114 * data[i * 4 + 2]
         )));
         gray[i] = l;
-        histogram[l] += 1;
       }
 
-      // 自动对比度拉伸，避免暗调人像被压成一团
-      const totalPixels = targetW * targetH;
-      let lowCut = Math.floor(totalPixels * 0.03);
-      let highCut = Math.floor(totalPixels * 0.97);
+      // 只统计人物前景的明暗，自动拉开五官层次；背景直接留白
+      const histogram = new Uint32Array(256);
+      let tonalSamples = 0;
+      for (let i = 0; i < totalPixels; i += 1) {
+        if (!subjectMaskUsable || subjectMask[i] > 128) {
+          histogram[Math.round(gray[i])] += 1;
+          tonalSamples += 1;
+        }
+      }
+      let lowCut = Math.floor(tonalSamples * 0.04);
+      let highCut = Math.floor(tonalSamples * 0.96);
       let low = 0;
       let high = 255;
       let running = 0;
@@ -1200,12 +1357,16 @@
       }
       const tonalRange = Math.max(1, high - low);
       for (let i = 0; i < totalPixels; i += 1) {
+        if (subjectMaskUsable && subjectMask[i] <= 128) {
+          gray[i] = 255;
+          continue;
+        }
         const normalized = Math.max(0, Math.min(1, (gray[i] - low) / tonalRange));
-        gray[i] = Math.pow(normalized, 0.92) * 255;
+        gray[i] = Math.pow(normalized, 0.9) * 255;
       }
 
-      // 深色背景照片自动反相为“白底黑点”，浅色背景保持原方向
-      if (shouldInvert) {
+      // 复杂背景无法可靠分离时，才退回整图反相模式
+      if (!subjectMaskUsable && shouldInvert) {
         for (let i = 0; i < totalPixels; i += 1) {
           gray[i] = 255 - gray[i];
         }
@@ -1246,28 +1407,44 @@
         for (let row = 0; row < rows; row += 1) {
           for (let col = 0; col < cols; col += 1) {
             let sum = 0;
-            let count = 0;
+            let foregroundCount = 0;
+            let cellArea = 0;
             let cellMin = 255;
             let cellMax = 0;
             const startY = row * step;
             const startX = col * step;
             for (let sy = startY; sy < Math.min(startY + step, targetH); sy += 1) {
               for (let sx = startX; sx < Math.min(startX + step, targetW); sx += 1) {
+                cellArea += 1;
+                const pixelIndex = sy * targetW + sx;
+                if (subjectMaskUsable && subjectMask[pixelIndex] <= 128) continue;
                 const value = gray[sy * targetW + sx];
                 sum += value;
                 cellMin = Math.min(cellMin, value);
                 cellMax = Math.max(cellMax, value);
-                count += 1;
+                foregroundCount += 1;
               }
             }
-            const baseDarkness = 1 - (sum / Math.max(1, count)) / 255;
-            const localContrast = (cellMax - cellMin) / 255;
-            densities[row * cols + col] = Math.min(1, baseDarkness + localContrast * 0.34);
+            const coverage = foregroundCount / Math.max(1, cellArea);
+            if (coverage < 0.3) {
+              densities[row * cols + col] = 0;
+              continue;
+            }
+            const baseDarkness = 1 - (sum / Math.max(1, foregroundCount)) / 255;
+            const localContrast = foregroundCount > 1 ? (cellMax - cellMin) / 255 : 0;
+            densities[row * cols + col] = Math.min(
+              1,
+              (baseDarkness + localContrast * 0.34) * Math.min(1, coverage * 1.15)
+            );
           }
         }
 
         // 自动校准整体墨量，使不同曝光的照片都保持参考图的高反差层次
-        const targetInk = 0.42;
+        let activeCells = 0;
+        for (let i = 0; i < densities.length; i += 1) {
+          if (densities[i] > 0.045) activeCells += 1;
+        }
+        const targetInk = Math.min(0.55, Math.max(0.05, (activeCells / densities.length) * 0.88));
         let gammaLow = 0.25;
         let gammaHigh = 20;
         for (let iteration = 0; iteration < 18; iteration += 1) {
@@ -1284,7 +1461,7 @@
         }
         const densityGamma = (gammaLow + gammaHigh) / 2;
         const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
-        const radius = step * 0.39;
+        const radius = step * 0.49;
         ctx.fillStyle = '#0B0907';
 
         for (let y = 0; y < targetH; y += step) {
@@ -1336,6 +1513,8 @@
       }
       canvas.dataset.rendered = '1';
       canvas.dataset.autoInverted = shouldInvert ? '1' : '0';
+      canvas.dataset.subjectMask = subjectMaskUsable ? '1' : '0';
+      canvas.dataset.backgroundRatio = detectedBackgroundRatio ? detectedBackgroundRatio.toFixed(2) : '0';
     }
 
     /**
@@ -2538,14 +2717,15 @@
     /**
      * ==================== 打印机出纸与撕票收集控制 ====================
      */
-    function printVolume(volIdx) {
+    function printVolume(volIdx, options = {}) {
       if (state.isBusy) return;
       state.isBusy = true;
       state.currentVol = volIdx;
       state.maxUnlockedVol = Math.max(state.maxUnlockedVol, volIdx);
       const isFirstFeed = state.feedCount === 0;
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const feedMs = reduceMotion ? 80 : isFirstFeed ? 2600 : 620;
+      const fastFeed = reduceMotion || Boolean(options.fastFeed);
+      const feedMs = reduceMotion ? 80 : fastFeed ? 620 : 3200;
       state.feedCount += 1;
       try { localStorage.setItem('dylan28_feed_count', String(state.feedCount)); } catch (_) {}
 
@@ -2582,7 +2762,7 @@
       // 首次完整出纸，后续快速切换
       ledDot.classList.add('printing');
       stage.classList.remove('flying-to-spike');
-      stage.classList.toggle('fast-feed', !isFirstFeed);
+      stage.classList.toggle('fast-feed', fastFeed);
       stage.classList.add('pre-feed');
       sfx.playPrint(feedMs);
 
@@ -2719,7 +2899,7 @@
         btn.addEventListener('click', () => {
           $('spikeModal').classList.add('hidden');
           $('spikeModal').classList.remove('flex');
-          printVolume(Number(btn.dataset.view));
+          printVolume(Number(btn.dataset.view), { fastFeed: true });
         });
       });
       grid.querySelectorAll('[data-dl]').forEach((btn) => {
@@ -3238,7 +3418,7 @@
         const index = Number(button.dataset.chapter);
         if (state.isBusy || index > state.maxUnlockedVol || index === state.currentVol) return;
         haptic();
-        printVolume(index);
+        printVolume(index, { fastFeed: true });
       });
     });
 
