@@ -3276,45 +3276,77 @@
       if (event.key === 'Escape') closeExportPreview();
     });
 
+    function loadImageElement(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.decoding = 'async';
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error('Image decode failed'));
+        img.src = src;
+      });
+    }
+
+    async function loadUploadedImage(file) {
+      if (file.size > 30 * 1024 * 1024) {
+        throw new Error('Image is too large');
+      }
+
+      // 手机相册兼容性优先级：Data URL -> Blob URL -> createImageBitmap
+      try {
+        const dataUrl = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = (event) => resolve(event.target.result);
+          reader.onerror = () => reject(new Error('FileReader failed'));
+          reader.readAsDataURL(file);
+        });
+        return await loadImageElement(dataUrl);
+      } catch (_) {
+        // Continue to the next decoding strategy.
+      }
+
+      if (typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
+        try {
+          const objectUrl = URL.createObjectURL(file);
+          const image = await loadImageElement(objectUrl);
+          setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
+          return image;
+        } catch (_) {
+          // Continue to createImageBitmap.
+        }
+      }
+
+      if (typeof createImageBitmap === 'function') {
+        try {
+          const bitmap = await createImageBitmap(file);
+          if (bitmap.width > 0 && bitmap.height > 0) return bitmap;
+        } catch (_) {
+          // All decode strategies failed.
+        }
+      }
+
+      throw new Error('No compatible image decoder');
+    }
+
     $('photoUploadInput').addEventListener('change', async (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       const uploadTarget = state.uploadTarget;
       e.target.value = '';
       showToast('正在将照片转换成点阵…');
-      let objectUrl = null;
       try {
-        objectUrl = URL.createObjectURL(file);
-        const img = new Image();
-        img.decoding = 'async';
-        await new Promise((resolve, reject) => {
-          img.onload = resolve;
-          img.onerror = reject;
-          img.src = objectUrl;
-        });
+        const img = await loadUploadedImage(file);
 
         if (uploadTarget === 'ch1') {
-          if (state.ch1ObjectUrl) URL.revokeObjectURL(state.ch1ObjectUrl);
-          state.ch1ObjectUrl = objectUrl;
-          objectUrl = null;
           state.ch1Img = img;
           applyCh1Photo();
           showToast('001 插图已转为热敏网点效果');
         } else if (uploadTarget === 'stub') {
-          if (state.stubObjectUrl) URL.revokeObjectURL(state.stubObjectUrl);
-          state.stubObjectUrl = objectUrl;
-          objectUrl = null;
           state.stubImg = img;
           applyStubPhoto();
           showToast('照片已转为热敏点阵插画，并写入最终存根');
-        } else if (objectUrl) {
-          URL.revokeObjectURL(objectUrl);
         }
       } catch (error) {
-        if (objectUrl) {
-          URL.revokeObjectURL(objectUrl);
-        }
-        showToast('无法读取这张照片，请换一张 JPG、PNG 或 HEIC 图片');
+        showToast('浏览器无法解码这张图片，请换 JPG/PNG，或从相册截图后再上传');
       }
     });
   </script>
