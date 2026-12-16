@@ -1,0 +1,3282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#E9E2D8" />
+  <meta name="description" content="王鹤棣28岁生日互动纪念册：打印、撕下并收藏属于他的四卷奇妙足迹。" />
+  <title>王鹤棣 · 28岁奇妙足迹</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-top: #EAE4DC;
+      --bg-bot: #DFD7CC;
+      --desk-top: #F2EDE5;
+      --desk-bot: #D9CFC0;
+      --ceramic: #F7F4EF;
+      --paper: #FAF7F2;
+      --ink: #2B2926;
+      --ink-soft: #6C6860;
+      --ink-faint: #9E988D;
+      --line: #D4CDC2;
+      --warn-mag: #C94A78;
+      --warn-vio: #864DFF;
+      --accent-red: #C84B3B;
+      --brass-mid: #C9A45C;
+      --brass-dark: #8F6D32;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bot) 74%, var(--desk-top) 74%, var(--desk-bot) 100%);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      overscroll-behavior: none;
+    }
+
+    button, input, a {
+      touch-action: manipulation;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--accent-red);
+      outline-offset: 3px;
+    }
+
+    .font-mono-r {
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==================== 1. 午后暖调书桌与动态投影墙 ==================== */
+    .studio-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .desk-plane {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 26dvh;
+      background: linear-gradient(180deg, #F2EDE5 0%, #E6DDD0 65%, #D9CFC0 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 -8px 26px rgba(110, 96, 78, 0.06);
+    }
+
+    .sun-shafts {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 12% 4%, rgba(255, 252, 245, 0.88) 0%, rgba(255, 250, 240, 0) 56%),
+        linear-gradient(124deg,
+          rgba(255, 253, 248, 0.36) 0%,
+          rgba(255, 253, 248, 0.36) 20%,
+          rgba(130, 114, 92, 0.05) 24%,
+          rgba(130, 114, 92, 0.05) 38%,
+          rgba(255, 253, 248, 0.24) 43%,
+          rgba(255, 253, 248, 0) 68%
+        );
+    }
+
+    .studio-grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.22;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+    }
+
+    .wall-projection {
+      position: absolute;
+      inset: 0;
+      bottom: 26dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.8s ease;
+    }
+
+    /* ==================== 2. 顶部博朗风暖白陶瓷打印机 ==================== */
+    .printer-body {
+      background: linear-gradient(180deg, #FBF9F6 0%, var(--ceramic) 64%, #E9E2D7 100%);
+      box-shadow:
+        0 14px 30px rgba(96, 82, 62, 0.13),
+        0 3px 8px rgba(96, 82, 62, 0.07),
+        inset 0 1px 0 rgba(255, 255, 255, 0.96),
+        inset 0 -2px 5px rgba(126, 112, 92, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+    }
+
+    .led-screen {
+      background: #2B2926;
+      color: #E7DFD2;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 255, 255, 0.78);
+    }
+
+    .led-indicator {
+      background: #E58C42;
+      box-shadow: 0 0 8px rgba(229, 140, 66, 0.8);
+      animation: ledBreath 2.4s ease-in-out infinite;
+    }
+    .led-indicator.printing {
+      animation: ledBlink 0.22s ease-in-out infinite alternate;
+    }
+    @keyframes ledBreath { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+    @keyframes ledBlink { from { opacity: 0.3; } to { opacity: 1; } }
+
+    .printer-slot {
+      background: linear-gradient(180deg, #24221F 0%, #3E3A35 60%, #CFC8BC 100%);
+      box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .tactile-btn {
+      background: linear-gradient(180deg, #FFFFFF 0%, #EFEAE0 100%);
+      box-shadow:
+        0 4px 10px rgba(100, 86, 68, 0.12),
+        0 1px 2px rgba(100, 86, 68, 0.14),
+        inset 0 1px 0 #FFFFFF;
+      border: 1px solid rgba(155, 142, 122, 0.26);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .tactile-btn:active {
+      transform: translateY(1.5px) scale(0.98);
+      box-shadow: 0 1px 3px rgba(100, 86, 68, 0.15), inset 0 1px 2px rgba(100, 86, 68, 0.08);
+    }
+
+    /* ==================== 3. 热敏小票与 2.2 秒缓慢出纸动效 ==================== */
+    .receipt-width {
+      width: min(370px, 91vw);
+    }
+
+    .receipt-paper {
+      position: relative;
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(rgba(110, 96, 78, 0.032) 1px, transparent 0),
+        linear-gradient(180deg, rgba(43, 41, 38, 0.12) 0%, rgba(250, 247, 242, 0) 28px);
+      background-size: 12px 12px, 100% 100%;
+      box-shadow:
+        0 18px 36px rgba(96, 82, 62, 0.15),
+        0 4px 10px rgba(96, 82, 62, 0.08);
+      will-change: transform, opacity;
+    }
+
+    .zig-bottom::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -7px;
+      height: 7px;
+      background:
+        linear-gradient(135deg, var(--paper) 50%, transparent 50%) 0 0,
+        linear-gradient(225deg, var(--paper) 50%, transparent 50%) 0 0;
+      background-size: 10px 10px;
+      background-repeat: repeat-x;
+      filter: drop-shadow(0 3px 2px rgba(96, 82, 62, 0.08));
+    }
+
+    /* 028 卷纸预警红紫边 */
+    .warning-edges::before,
+    .warning-edges::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      pointer-events: none;
+      z-index: 5;
+      background: linear-gradient(
+        180deg,
+        rgba(201, 74, 120, 0.14) 0%,
+        rgba(201, 74, 120, 0.66) 28%,
+        rgba(134, 77, 255, 0.68) 75%,
+        rgba(134, 77, 255, 0.22) 100%
+      );
+    }
+    .warning-edges::before { left: 0; }
+    .warning-edges::after { right: 0; }
+
+    /* 2.2秒缓慢阻尼降落 */
+    .receipt-stage {
+      transition: transform 2200ms cubic-bezier(0.22, 0.88, 0.36, 1), opacity 0.45s ease;
+      transform-origin: top center;
+    }
+    .receipt-stage.pre-feed {
+      transform: translateY(-104%);
+      opacity: 0.98;
+      transition: none;
+    }
+    .receipt-stage.flying-to-spike {
+      transition: transform 0.58s cubic-bezier(0.45, 0.05, 0.55, 0.95), opacity 0.48s ease;
+      transform: translate(115px, 310px) rotate(14deg) scale(0.22);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* 顶部虚线撕口 */
+    .tear-strip {
+      position: relative;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+    .tear-strip:active { cursor: grabbing; }
+    .tear-progress {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      background: rgba(200, 75, 59, 0.12);
+      pointer-events: none;
+    }
+
+    /* 宽敞的章节与插画布局（上下间距 >= 48px，插画舞台 >= 168px） */
+    .chapter-block {
+      padding: 50px 24px;
+    }
+    .doodle-box {
+      position: relative;
+      min-height: 170px;
+      border-radius: 12px;
+      background: rgba(234, 228, 220, 0.45);
+      border: 1px dashed rgba(158, 152, 141, 0.45);
+      cursor: pointer;
+      overflow: hidden;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+    .doodle-box:hover { background: rgba(234, 228, 220, 0.72); }
+    .doodle-box:active { transform: scale(0.99); }
+
+    .story-copy {
+      line-height: 1.85;
+    }
+
+    .receipt-save-btn {
+      min-width: 78px;
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(143, 109, 50, 0.3);
+      background: rgba(250, 247, 242, 0.72);
+      color: var(--brass-dark);
+      font: 600 9.5px/1 ui-monospace, "SFMono-Regular", Menlo, monospace;
+      letter-spacing: 0.06em;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    .receipt-save-btn:active {
+      transform: scale(0.96);
+      background: rgba(201, 164, 92, 0.15);
+    }
+
+    /* 热敏答案在刮开前保持完全不可见，避免出纸时提前漏字 */
+    .thermal-reveal-content {
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .thermal-reveal-content.revealed {
+      opacity: 1;
+    }
+    #thermalCanvas {
+      z-index: 2;
+    }
+    #ch1PhotoCanvas {
+      display: block;
+      width: min(240px, 100%);
+      height: auto;
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: crisp-edges;
+    }
+    #stubPreviewCanvas {
+      display: block;
+      width: min(280px, 100%);
+      height: auto;
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: crisp-edges;
+    }
+
+    .thin-scroll::-webkit-scrollbar { width: 3px; }
+    .thin-scroll::-webkit-scrollbar-thumb { background: rgba(158, 152, 141, 0.45); border-radius: 4px; }
+
+    /* ==================== V5 手机端体验层 ==================== */
+    .app-shell {
+      padding-top: max(12px, env(safe-area-inset-top));
+      padding-bottom: max(8px, env(safe-area-inset-bottom));
+    }
+
+    .chapter-nav {
+      width: min(370px, 91vw);
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 5px;
+      padding: 4px;
+      margin: 6px auto 8px;
+      border-radius: 999px;
+      background: rgba(250, 247, 242, 0.54);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 5px 18px rgba(96, 82, 62, 0.06);
+    }
+    .chapter-step {
+      position: relative;
+      min-width: 0;
+      height: 30px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink-faint);
+      font: 600 9px/1 ui-monospace, "SFMono-Regular", Menlo, monospace;
+      letter-spacing: 0.08em;
+      transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    }
+    .chapter-step.is-unlocked {
+      color: var(--ink-soft);
+    }
+    .chapter-step.is-unlocked:active {
+      transform: scale(0.96);
+    }
+    .chapter-step.is-active {
+      color: var(--paper);
+      background: var(--ink);
+      box-shadow: 0 3px 10px rgba(43, 41, 38, 0.18);
+    }
+    .chapter-step.is-collected::after {
+      content: "";
+      position: absolute;
+      right: 7px;
+      top: 6px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent-red);
+    }
+
+    .intro-card-v5 {
+      position: relative;
+      width: min(322px, 88vw);
+      margin-top: auto;
+      margin-bottom: auto;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(250, 247, 242, 0.94)),
+        radial-gradient(rgba(110, 96, 78, 0.05) 1px, transparent 0);
+      background-size: auto, 11px 11px;
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      border-radius: 20px;
+      padding: 30px 26px 24px;
+      box-shadow:
+        0 22px 48px rgba(96, 82, 62, 0.13),
+        0 5px 12px rgba(96, 82, 62, 0.06);
+    }
+    .intro-card-v5::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--brass-dark), var(--brass-mid), var(--accent-red));
+    }
+    .intro-card-v5::after {
+      content: "";
+      position: absolute;
+      width: 122px;
+      height: 122px;
+      right: -48px;
+      bottom: -52px;
+      border: 1px solid rgba(143, 109, 50, 0.16);
+      border-radius: 50%;
+      box-shadow: 0 0 0 15px rgba(143, 109, 50, 0.035), 0 0 0 31px rgba(143, 109, 50, 0.025);
+      pointer-events: none;
+    }
+    .intro-kicker {
+      color: var(--brass-dark);
+      font: 700 9px/1.4 ui-monospace, "SFMono-Regular", Menlo, monospace;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    .intro-title {
+      margin: 13px 0 0;
+      color: var(--ink);
+      font-size: 21px;
+      line-height: 1.42;
+      font-weight: 650;
+      letter-spacing: 0.1em;
+    }
+    .intro-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 11px;
+      color: var(--ink-soft);
+      font: 600 11px/1.4 ui-monospace, "SFMono-Regular", Menlo, monospace;
+      letter-spacing: 0.18em;
+    }
+    .intro-date::before,
+    .intro-date::after {
+      content: "";
+      width: 18px;
+      height: 1px;
+      background: var(--line);
+    }
+    .intro-lede {
+      max-width: 244px;
+      margin: 17px auto 0;
+      color: var(--ink-soft);
+      font-size: 11px;
+      line-height: 1.75;
+      letter-spacing: 0.03em;
+    }
+    .intro-start {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      min-height: 46px;
+      margin-top: 24px;
+      border-radius: 999px;
+      color: var(--paper);
+      background: linear-gradient(180deg, #3B3833, #262420);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 9px 20px rgba(43, 41, 38, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+    }
+    .intro-start:active {
+      transform: translateY(1px) scale(0.99);
+    }
+    .intro-meta {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      margin-top: 17px;
+      padding-top: 13px;
+      border-top: 1px dashed var(--line);
+      color: var(--ink-faint);
+      font: 500 8.5px/1.4 ui-monospace, "SFMono-Regular", Menlo, monospace;
+      letter-spacing: 0.08em;
+    }
+
+    #receiptScrollBody {
+      overscroll-behavior: contain;
+      scrollbar-gutter: stable;
+      -webkit-overflow-scrolling: touch;
+    }
+    .chapter-block {
+      padding: clamp(34px, 7vh, 50px) clamp(18px, 6vw, 24px);
+    }
+    .doodle-box {
+      min-height: 154px;
+      touch-action: manipulation;
+    }
+    .chapter-block h2 {
+      font-size: clamp(15px, 4.2vw, 17px);
+    }
+
+    .receipt-stage.fast-feed {
+      transition-duration: 620ms;
+    }
+    .receipt-stage.pre-feed.fast-feed {
+      transition: none;
+    }
+
+    .bottom-action {
+      display: flex;
+      gap: 9px;
+    }
+    .bottom-action .tactile-btn {
+      min-height: 44px;
+    }
+    .bottom-action .secondary-action {
+      flex: 0 0 88px;
+      background: transparent;
+      box-shadow: none;
+      border-style: dashed;
+      color: var(--ink-soft);
+    }
+
+    .export-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      background: rgba(43, 41, 38, 0.42);
+      backdrop-filter: blur(8px);
+      padding: max(16px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+    }
+    .export-sheet {
+      width: min(440px, 100%);
+      max-height: 94dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: 24px;
+      background: #EEE8DF;
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 28px 60px rgba(43, 41, 38, 0.25);
+      animation: sheetIn 0.32s cubic-bezier(0.22, 0.8, 0.35, 1);
+    }
+    @keyframes sheetIn {
+      from { transform: translateY(24px) scale(0.98); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    .export-head {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 16px 12px;
+      border-bottom: 1px solid rgba(212, 205, 194, 0.78);
+    }
+    .export-head h2 {
+      margin: 0;
+      font-size: 14px;
+      letter-spacing: 0.1em;
+    }
+    .export-head p {
+      margin: 4px 0 0;
+      color: var(--ink-soft);
+      font: 500 9px/1.5 ui-monospace, "SFMono-Regular", Menlo, monospace;
+    }
+    .export-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+    }
+    .export-preview-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: auto;
+      padding: 14px;
+    }
+    .export-preview {
+      display: block;
+      width: 100%;
+      max-height: none;
+      margin: 0 auto;
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(96, 82, 62, 0.15);
+      -webkit-touch-callout: default;
+      -webkit-user-select: auto;
+      user-select: auto;
+    }
+    .export-hint {
+      margin: 11px auto 0;
+      color: var(--ink-soft);
+      text-align: center;
+      font-size: 10.5px;
+      line-height: 1.65;
+    }
+    .export-actions {
+      flex: 0 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      padding: 0 14px 14px;
+    }
+    .export-action {
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 13px;
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+    }
+    .export-action.primary {
+      color: var(--paper);
+      background: var(--ink);
+    }
+    .export-action.secondary {
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--line);
+    }
+    .export-action[hidden] {
+      display: none;
+    }
+
+    @media (max-width: 350px) {
+      .intro-card-v5 { padding: 26px 20px 21px; }
+      .intro-title { font-size: 19px; }
+      .chapter-nav { width: 94vw; }
+      .receipt-width { width: 94vw; }
+      .chapter-block { padding-left: 17px; padding-right: 17px; }
+      .bottom-action .secondary-action { flex-basis: 78px; }
+    }
+
+    @media (max-height: 720px) {
+      .intro-card-v5 { padding-top: 23px; padding-bottom: 19px; }
+      .intro-title { margin-top: 9px; }
+      .intro-lede { margin-top: 12px; }
+      .intro-start { margin-top: 17px; }
+      .intro-meta { margin-top: 12px; padding-top: 10px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ==================== 4. 右下角复古黄铜小票插针 ==================== */
+    .brass-spike-widget {
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      z-index: 35;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.2s ease;
+    }
+    .brass-spike-widget:hover { transform: translateY(-2px); }
+    .brass-spike-widget:active { transform: scale(0.95); }
+
+    @keyframes spikePulse {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+    .spike-impale-pop {
+      animation: spikePulse 0.42s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    /* 插画微动效 */
+    @keyframes ballArc {
+      0% { transform: translate(0, 0); }
+      35% { transform: translate(28px, -28px); }
+      72% { transform: translate(54px, -14px); }
+      100% { transform: translate(58px, 18px); }
+    }
+    .anim-ball { animation: ballArc 0.82s cubic-bezier(0.3, 0.7, 0.4, 1) forwards; }
+
+    @keyframes planeFly {
+      0% { transform: translate(-65px, 24px) rotate(-12deg); opacity: 0; }
+      20% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translate(120px, -36px) rotate(-12deg); opacity: 0; }
+    }
+    .anim-plane { animation: planeFly 1.15s ease-out forwards; }
+
+    @keyframes meteorShoot {
+      0% { transform: translate(32px, -32px); opacity: 0; }
+      25% { opacity: 1; }
+      100% { transform: translate(-78px, 60px); opacity: 0; }
+    }
+    .anim-meteor { animation: meteorShoot 0.82s linear forwards; }
+
+    @keyframes petalFall {
+      0% { transform: translate(0, -12px) rotate(0deg); opacity: 0; }
+      20% { opacity: 0.9; }
+      100% { transform: translate(-22px, 68px) rotate(140deg); opacity: 0; }
+    }
+    .anim-petal { animation: petalFall 1.3s ease-in-out forwards; }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.85); opacity: 1; }
+      100% { transform: translateY(-28px) scale(1.06); opacity: 0; }
+    }
+    .anim-float { animation: floatUp 0.85s ease-out forwards; }
+
+    @keyframes gongWave {
+      0% { transform: scale(0.65); opacity: 0.85; }
+      100% { transform: scale(2.15); opacity: 0; }
+    }
+    .anim-gong { transform-origin: 80px 56px; animation: gongWave 0.72s ease-out forwards; }
+
+    @keyframes smokeRise {
+      0% { transform: translateY(0) scale(0.7); opacity: 0.8; }
+      100% { transform: translateY(-22px) scale(1.4); opacity: 0; }
+    }
+    .anim-smoke { animation: smokeRise 0.9s ease-out forwards; }
+
+    @keyframes laserSweep {
+      0% { top: 4px; opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { top: calc(100% - 6px); opacity: 0; }
+    }
+    .laser-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--accent-red);
+      box-shadow: 0 0 8px var(--accent-red);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .laser-bar.scanning { animation: laserSweep 0.55s ease-in-out forwards; }
+
+    .stamp-seal {
+      opacity: 0;
+      transform: rotate(-12deg) scale(1.65);
+      transition: all 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      pointer-events: none;
+    }
+    .stamp-seal.stamped {
+      opacity: 0.92;
+      transform: rotate(-12deg) scale(1);
+    }
+
+    /* 滑动撕票轨道（存根） */
+    .tear-track {
+      background: rgba(158, 152, 141, 0.14);
+      border: 1px dashed rgba(158, 152, 141, 0.5);
+    }
+    .tear-thumb {
+      background: var(--ink);
+      color: var(--paper);
+      box-shadow: 0 2px 8px rgba(43, 41, 38, 0.25);
+      touch-action: none;
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center">
+
+  <!-- 全局 SVG 网点图案定义 -->
+  <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
+    <defs>
+      <pattern id="halftoneLight" width="5" height="5" patternUnits="userSpaceOnUse">
+        <circle cx="2" cy="2" r="1.15" fill="#2B2926" opacity="0.32" />
+      </pattern>
+      <pattern id="halftoneMid" width="4" height="4" patternUnits="userSpaceOnUse">
+        <circle cx="1.8" cy="1.8" r="1.15" fill="#2B2926" opacity="0.58" />
+      </pattern>
+      <pattern id="halftoneAccent" width="5" height="5" patternUnits="userSpaceOnUse">
+        <circle cx="2" cy="2" r="1.2" fill="#C84B3B" opacity="0.45" />
+      </pattern>
+    </defs>
+  </svg>
+
+  <!-- 1. 午后暖调书桌与动态投影墙 -->
+  <div class="studio-bg">
+    <div id="wallProjection" class="wall-projection opacity-45"></div>
+    <div class="desk-plane"></div>
+    <div class="sun-shafts"></div>
+    <div class="studio-grain"></div>
+  </div>
+
+  <!-- 主视口容器 -->
+  <div class="app-shell relative z-10 w-full max-w-[430px] h-[100dvh] flex flex-col px-3">
+
+    <!-- 2. 顶部博朗风暖白陶瓷打印机 -->
+    <header class="shrink-0 relative z-30">
+      <div class="printer-body rounded-[22px] px-4 pt-3 pb-3.5">
+        <div class="flex items-center gap-2 mb-2.5">
+          <div class="led-screen flex-1 rounded-lg px-2.5 py-1.5 flex items-center justify-between overflow-hidden">
+            <div class="flex items-center gap-2 min-w-0">
+              <span id="ledDot" class="led-indicator w-2 h-2 rounded-full shrink-0"></span>
+              <span id="ledText" class="font-mono-r text-[10px] tracking-[0.08em] truncate">
+                1998.12.20 · READY
+              </span>
+            </div>
+            <span id="ledVolTag" class="font-mono-r text-[9px] text-[#9E988D] shrink-0 ml-1">0/4</span>
+          </div>
+          <button
+            id="soundToggle"
+            type="button"
+            class="tactile-btn shrink-0 px-2.5 h-8 rounded-full flex items-center justify-center text-[10.5px] font-medium text-[#6C6860]"
+            aria-label="声音开关"
+          >
+            声音 开
+          </button>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="flex-1 flex flex-col justify-center">
+            <div class="printer-slot w-full h-3 rounded-full"></div>
+            <div class="flex justify-between font-mono-r text-[8.5px] tracking-[0.12em] text-[#9E988D] mt-1 px-0.5">
+              <span>THERMAL PRINTER</span>
+              <span>1998.12.20</span>
+            </div>
+          </div>
+          <button
+            id="printBtn"
+            type="button"
+            class="tactile-btn shrink-0 w-11 h-11 rounded-full flex flex-col items-center justify-center text-[#2B2926]"
+            title="出纸"
+          >
+            <span class="w-1.5 h-1.5 rounded-full bg-[#C84B3B] mb-0.5"></span>
+            <span class="font-mono-r text-[8.5px] font-bold tracking-wider">PRINT</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 3. 中央悬垂热敏小票舞台 -->
+    <main class="flex-1 min-h-0 relative flex flex-col items-center justify-start overflow-hidden -mt-1 pt-1 z-20">
+
+      <nav id="chapterNav" class="chapter-nav hidden" aria-label="篇章导航">
+        <button type="button" class="chapter-step" data-chapter="0">VOL.01</button>
+        <button type="button" class="chapter-step" data-chapter="1">VOL.02</button>
+        <button type="button" class="chapter-step" data-chapter="2">VOL.03</button>
+        <button type="button" class="chapter-step" data-chapter="3">VOL.04</button>
+        <button type="button" class="chapter-step" data-chapter="4">028</button>
+      </nav>
+
+      <!-- 首页 -->
+      <section id="introCard" class="intro-card-v5 text-center">
+        <p class="intro-kicker">DYLAN WANG · BIRTHDAY ARCHIVE</p>
+        <h1 class="intro-title">王鹤棣<br />28岁奇妙足迹</h1>
+        <p class="intro-date">1998.12.20</p>
+        <p class="intro-lede">四卷人生票据，十二个被认真收藏的瞬间。按下打印，开始翻阅。</p>
+        <button
+          id="introStartBtn"
+          type="button"
+          class="intro-start"
+        >
+          打印第一张足迹票据
+        </button>
+        <div class="intro-meta">
+          <span>ISSUE 01 / 28</span>
+          <span>THERMAL EDITION</span>
+        </div>
+      </section>
+
+      <!-- 当前悬垂小票容器 -->
+      <div id="activeWrap" class="hidden receipt-width h-full flex flex-col items-center overflow-hidden pb-2">
+        <div id="receiptStage" class="receipt-stage w-full flex flex-col items-center max-h-full">
+          <article id="activePaper" class="receipt-paper zig-bottom w-full flex flex-col max-h-full">
+            <!-- 顶部虚线撕口 -->
+            <div id="tearStrip" class="tear-strip shrink-0 flex items-center justify-between px-4 py-2 border-b border-dashed border-[#D4CDC2] bg-[#F4F0E8]/85">
+              <div id="tearProgress" class="tear-progress"></div>
+              <span class="relative z-10 font-mono-r text-[9px] text-[#9E988D]">✂ 横向滑动或点击撕下</span>
+              <span id="tearVolLabel" class="relative z-10 font-mono-r text-[9px] font-semibold text-[#6C6860]">01 / 04</span>
+            </div>
+
+            <!-- 小票宽敞滚动内容区 -->
+            <div id="receiptScrollBody" class="thin-scroll overflow-y-auto pb-8"></div>
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 4. 右下角复古黄铜小票插针 -->
+  <div id="brassSpikeBtn" class="brass-spike-widget" title="查看已收集的足迹小票">
+    <svg id="brassSpikeSvg" width="76" height="82" viewBox="0 0 84 90" fill="none">
+      <ellipse cx="44" cy="79" rx="28" ry="8" fill="rgba(96, 82, 62, 0.22)" />
+      <ellipse cx="42" cy="74" rx="25" ry="7.5" fill="url(#brassBaseGrad)" stroke="#8F6D32" stroke-width="1" />
+      <ellipse cx="42" cy="71.5" rx="24" ry="6.5" fill="url(#brassTopGrad)" />
+      <ellipse cx="42" cy="70.5" rx="7" ry="2.6" fill="#B58E47" />
+      <path d="M40.8 70 L41.5 14 L42.5 14 L43.2 70 Z" fill="url(#brassNeedleGrad)" />
+      <g id="spikePaperStack"></g>
+      <path d="M41.3 26 L42 10 L42.7 26 Z" fill="#F2DDA8" />
+      <defs>
+        <linearGradient id="brassBaseGrad" x1="17" y1="74" x2="67" y2="74" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#9A7839" /><stop offset="0.35" stop-color="#DFC286" /><stop offset="0.7" stop-color="#B8924A" /><stop offset="1" stop-color="#7D5E26" />
+        </linearGradient>
+        <linearGradient id="brassTopGrad" x1="18" y1="68" x2="66" y2="76" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#F2DFAF" /><stop offset="0.5" stop-color="#D4B06A" /><stop offset="1" stop-color="#A5803D" />
+        </linearGradient>
+        <linearGradient id="brassNeedleGrad" x1="40" y1="40" x2="44" y2="40" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#A17D3B" /><stop offset="0.5" stop-color="#F5E3B8" /><stop offset="1" stop-color="#8A672C" />
+        </linearGradient>
+      </defs>
+    </svg>
+    <div class="-mt-1.5 px-2.5 py-0.5 rounded-full bg-[#FAF7F2]/95 border border-[#C9A45C]/60 shadow-sm font-mono-r text-[9.5px] font-semibold text-[#6C6860] flex items-center gap-1">
+      <span class="w-1.5 h-1.5 rounded-full bg-[#C9A45C]"></span>
+      <span id="spikeCountText">00/04</span>
+    </div>
+  </div>
+
+  <!-- 5. 黄铜票针收纳平铺弹窗 -->
+  <div id="spikeModal" class="fixed inset-0 z-50 hidden flex-col bg-[#EAE4DC]/95 backdrop-blur-sm">
+    <div class="shrink-0 w-full max-w-[460px] mx-auto px-4 pt-4 pb-3 flex items-center justify-between border-b border-[#D4CDC2]">
+      <div>
+        <h2 class="text-sm font-semibold tracking-[0.14em] text-[#2B2926]">黄铜票针 · 足迹档案</h2>
+        <p class="font-mono-r text-[10px] text-[#6C6860]">点击任意一卷可重新阅读或导出 PNG</p>
+      </div>
+      <button id="closeSpikeModal" type="button" class="tactile-btn w-8 h-8 rounded-full text-xs text-[#2B2926]">✕</button>
+    </div>
+    <div id="spikeModalGrid" class="thin-scroll flex-1 overflow-y-auto w-full max-w-[460px] mx-auto p-4 space-y-4"></div>
+  </div>
+
+  <!-- 图片预览与分享弹窗 -->
+  <div id="exportModal" class="export-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+    <section class="export-sheet">
+      <div class="export-head">
+        <div>
+          <h2 id="exportTitle">保存你的足迹票据</h2>
+          <p id="exportMeta">PNG · 高清导出</p>
+        </div>
+        <button id="closeExportModal" type="button" class="tactile-btn export-close text-xs text-[#2B2926]" aria-label="关闭">
+          ✕
+        </button>
+      </div>
+      <div class="export-preview-wrap">
+        <img id="exportPreviewImg" class="export-preview" alt="生日足迹票据预览" />
+        <p id="exportHint" class="export-hint">长按图片可直接保存；也可以点击下方按钮分享。</p>
+      </div>
+      <div class="export-actions">
+        <button id="shareExportBtn" type="button" class="export-action primary">
+          分享或保存
+        </button>
+        <a id="downloadExportBtn" class="export-action secondary" download>
+          下载 PNG
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <!-- 隐藏本地图片选择器 -->
+  <input id="photoUploadInput" type="file" accept="image/*" class="hidden" />
+
+  <!-- 轻提示 Toast -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-[90] px-4 py-1.5 rounded-full bg-[#2B2926] text-[#FAF7F2] text-xs tracking-wide shadow-lg opacity-0 pointer-events-none transition-opacity duration-300" role="status" aria-live="polite">
+    提示
+  </div>
+
+  <script>
+    /**
+     * ==================== Web Audio 物理拟音引擎 ====================
+     */
+    class ThermalAudio {
+      constructor() {
+        this.enabled = true;
+        this.ctx = null;
+      }
+      ensure() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+      }
+      playPrint(ms = 2150) {
+        if (!this.enabled) return;
+        this.ensure();
+        if (!this.ctx) return;
+        const steps = 28;
+        for (let i = 0; i < steps; i++) {
+          setTimeout(() => {
+            if (!this.enabled || !this.ctx) return;
+            const now = this.ctx.currentTime;
+            const osc = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(140 + (i % 3) * 16, now);
+            g.gain.setValueAtTime(0.022, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+            osc.connect(g);
+            g.connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.05);
+          }, i * (ms / steps));
+        }
+      }
+      playTear() {
+        if (!this.enabled) return;
+        this.ensure();
+        if (!this.ctx) return;
+        const dur = 0.24;
+        const len = Math.floor(this.ctx.sampleRate * dur);
+        const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) {
+          d[i] = (Math.random() * 2 - 1) * Math.sin((i / len) * Math.PI) * 0.35;
+        }
+        const src = this.ctx.createBufferSource();
+        src.buffer = buf;
+        const f = this.ctx.createBiquadFilter();
+        f.type = 'bandpass';
+        f.frequency.value = 1850;
+        f.Q.value = 0.85;
+        const g = this.ctx.createGain();
+        g.gain.value = 0.45;
+        src.connect(f);
+        f.connect(g);
+        g.connect(this.ctx.destination);
+        src.start();
+      }
+      playBlow() {
+        if (!this.enabled) return;
+        this.ensure();
+        if (!this.ctx) return;
+        const dur = 0.32;
+        const len = Math.floor(this.ctx.sampleRate * dur);
+        const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) {
+          d[i] = (Math.random() * 2 - 1) * Math.sin((i / len) * Math.PI) * 0.22;
+        }
+        const src = this.ctx.createBufferSource();
+        src.buffer = buf;
+        const f = this.ctx.createBiquadFilter();
+        f.type = 'lowpass';
+        f.frequency.value = 650;
+        const g = this.ctx.createGain();
+        g.gain.value = 0.35;
+        src.connect(f);
+        f.connect(g);
+        g.connect(this.ctx.destination);
+        src.start();
+      }
+      playPop(freq = 560) {
+        if (!this.enabled) return;
+        this.ensure();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.32, now + 0.05);
+        g.gain.setValueAtTime(0.048, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+        osc.connect(g);
+        g.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.065);
+      }
+      playGong() {
+        if (!this.enabled) return;
+        this.ensure();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        [280, 420, 595].forEach((f, idx) => {
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = idx === 0 ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(f, now);
+          g.gain.setValueAtTime(0.055 / (idx + 1), now);
+          g.gain.exponentialRampToValueAtTime(0.0008, now + 0.8);
+          osc.connect(g);
+          g.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.84);
+        });
+      }
+      playBeep() {
+        if (!this.enabled) return;
+        this.ensure();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(2200, now);
+        g.gain.setValueAtTime(0.075, now);
+        g.gain.setValueAtTime(0.075, now + 0.09);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        osc.connect(g);
+        g.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.15);
+      }
+      playChime() {
+        if (!this.enabled) return;
+        this.ensure();
+        if (!this.ctx) return;
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          setTimeout(() => this.playPop(f), i * 95);
+        });
+      }
+    }
+    const sfx = new ThermalAudio();
+    try {
+      const savedSound = localStorage.getItem('dylan28_sound');
+      sfx.enabled = savedSound === null
+        ? !window.matchMedia('(pointer: coarse)').matches
+        : savedSound === '1';
+    } catch (_) {
+      sfx.enabled = !window.matchMedia('(pointer: coarse)').matches;
+    }
+
+    /**
+     * ==================== 本地 Canvas 照片转热敏网点/点阵引擎 ====================
+     */
+    function renderThermalPhoto(img, canvas, mode = 'halftone') {
+      // 先缩略分析整张照片的明暗关系，自动判断是否属于深色背景人像
+      const analysisCanvas = document.createElement('canvas');
+      analysisCanvas.width = 64;
+      analysisCanvas.height = 64;
+      const analysisContext = analysisCanvas.getContext('2d', { willReadFrequently: true });
+      const analysisScale = Math.max(64 / img.width, 64 / img.height);
+      const analysisWidth = img.width * analysisScale;
+      const analysisHeight = img.height * analysisScale;
+      analysisContext.drawImage(
+        img,
+        (64 - analysisWidth) / 2,
+        (64 - analysisHeight) / 2,
+        analysisWidth,
+        analysisHeight
+      );
+      const analysisData = analysisContext.getImageData(0, 0, 64, 64).data;
+      let borderLuma = 0;
+      let borderSamples = 0;
+      for (let y = 0; y < 64; y += 1) {
+        for (let x = 0; x < 64; x += 1) {
+          if (x >= 7 && x < 57 && y >= 7 && y < 57) continue;
+          const index = (y * 64 + x) * 4;
+          borderLuma += 0.299 * analysisData[index] + 0.587 * analysisData[index + 1] + 0.114 * analysisData[index + 2];
+          borderSamples += 1;
+        }
+      }
+      const shouldInvert = borderLuma / Math.max(1, borderSamples) < 105;
+
+      const ratio = img.height / img.width;
+      const targetW = ratio > 1.28 ? 480 : 560;
+      const targetH = Math.min(Math.round(targetW * ratio), 620);
+      canvas.width = targetW;
+      canvas.height = targetH;
+
+      const off = document.createElement('canvas');
+      off.width = targetW;
+      off.height = targetH;
+      const octx = off.getContext('2d');
+      octx.fillStyle = '#FAF7F2';
+      octx.fillRect(0, 0, targetW, targetH);
+
+      // 人像使用完整适配，避免为了填满卡片而裁掉脸部与肩部
+      const scale = Math.min(targetW / img.width, targetH / img.height);
+      const dw = img.width * scale;
+      const dh = img.height * scale;
+      octx.drawImage(img, (targetW - dw) / 2, (targetH - dh) / 2, dw, dh);
+
+      const imgData = octx.getImageData(0, 0, targetW, targetH);
+      const data = imgData.data;
+      const gray = new Float32Array(targetW * targetH);
+      const histogram = new Uint32Array(256);
+
+      for (let i = 0; i < targetW * targetH; i++) {
+        const l = Math.max(0, Math.min(255, Math.round(
+          0.299 * data[i * 4] + 0.587 * data[i * 4 + 1] + 0.114 * data[i * 4 + 2]
+        )));
+        gray[i] = l;
+        histogram[l] += 1;
+      }
+
+      // 自动对比度拉伸，避免暗调人像被压成一团
+      const totalPixels = targetW * targetH;
+      let lowCut = Math.floor(totalPixels * 0.03);
+      let highCut = Math.floor(totalPixels * 0.97);
+      let low = 0;
+      let high = 255;
+      let running = 0;
+      for (let value = 0; value < 256; value += 1) {
+        running += histogram[value];
+        if (running >= lowCut) { low = value; break; }
+      }
+      running = 0;
+      for (let value = 0; value < 256; value += 1) {
+        running += histogram[value];
+        if (running >= highCut) { high = value; break; }
+      }
+      const tonalRange = Math.max(1, high - low);
+      for (let i = 0; i < totalPixels; i += 1) {
+        const normalized = Math.max(0, Math.min(1, (gray[i] - low) / tonalRange));
+        gray[i] = Math.pow(normalized, 0.92) * 255;
+      }
+
+      // 深色背景照片自动反相为“白底黑点”，浅色背景保持原方向
+      if (shouldInvert) {
+        for (let i = 0; i < totalPixels; i += 1) {
+          gray[i] = 255 - gray[i];
+        }
+      }
+
+      // 轻度反锐化，让眼睛、鼻梁和发际线在网点化后仍有轮廓
+      const softened = new Float32Array(totalPixels);
+      for (let y = 0; y < targetH; y += 1) {
+        for (let x = 0; x < targetW; x += 1) {
+          let sum = 0;
+          let count = 0;
+          for (let dy = -1; dy <= 1; dy += 1) {
+            const ny = Math.max(0, Math.min(targetH - 1, y + dy));
+            for (let dx = -1; dx <= 1; dx += 1) {
+              const nx = Math.max(0, Math.min(targetW - 1, x + dx));
+              sum += gray[ny * targetW + nx];
+              count += 1;
+            }
+          }
+          softened[y * targetW + x] = sum / count;
+        }
+      }
+      for (let i = 0; i < totalPixels; i += 1) {
+        gray[i] = Math.max(0, Math.min(255, gray[i] + (gray[i] - softened[i]) * 0.72));
+      }
+
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#FBF9F4';
+      ctx.fillRect(0, 0, targetW, targetH);
+
+      if (mode === 'halftone') {
+        // 参考图风格：固定尺寸硬边圆点 + Bayer 密度矩阵，缩小时不会融成灰块
+        const step = 4;
+        const cols = Math.ceil(targetW / step);
+        const rows = Math.ceil(targetH / step);
+        const densities = new Float32Array(cols * rows);
+
+        for (let row = 0; row < rows; row += 1) {
+          for (let col = 0; col < cols; col += 1) {
+            let sum = 0;
+            let count = 0;
+            let cellMin = 255;
+            let cellMax = 0;
+            const startY = row * step;
+            const startX = col * step;
+            for (let sy = startY; sy < Math.min(startY + step, targetH); sy += 1) {
+              for (let sx = startX; sx < Math.min(startX + step, targetW); sx += 1) {
+                const value = gray[sy * targetW + sx];
+                sum += value;
+                cellMin = Math.min(cellMin, value);
+                cellMax = Math.max(cellMax, value);
+                count += 1;
+              }
+            }
+            const baseDarkness = 1 - (sum / Math.max(1, count)) / 255;
+            const localContrast = (cellMax - cellMin) / 255;
+            densities[row * cols + col] = Math.min(1, baseDarkness + localContrast * 0.34);
+          }
+        }
+
+        // 自动校准整体墨量，使不同曝光的照片都保持参考图的高反差层次
+        const targetInk = 0.42;
+        let gammaLow = 0.25;
+        let gammaHigh = 20;
+        for (let iteration = 0; iteration < 18; iteration += 1) {
+          const gammaMid = (gammaLow + gammaHigh) / 2;
+          let densitySum = 0;
+          for (let i = 0; i < densities.length; i += 1) {
+            densitySum += Math.pow(densities[i], gammaMid);
+          }
+          if (densitySum / densities.length > targetInk) {
+            gammaLow = gammaMid;
+          } else {
+            gammaHigh = gammaMid;
+          }
+        }
+        const densityGamma = (gammaLow + gammaHigh) / 2;
+        const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+        const radius = step * 0.39;
+        ctx.fillStyle = '#0B0907';
+
+        for (let y = 0; y < targetH; y += step) {
+          for (let x = 0; x < targetW; x += step) {
+            const row = y / step;
+            const col = x / step;
+            const density = Math.pow(densities[row * cols + col], densityGamma);
+            const threshold = (bayer[(row % 4) * 4 + (col % 4)] + 0.5) / 16;
+            if (density > threshold) {
+              ctx.beginPath();
+              ctx.arc(x + step / 2, y + step / 2, radius, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        }
+      } else {
+        const out = ctx.createImageData(targetW, targetH);
+        const od = out.data;
+        for (let y = 0; y < targetH; y += 1) {
+          const reverse = y % 2 === 1;
+          for (let step = 0; step < targetW; step += 1) {
+            const x = reverse ? targetW - 1 - step : step;
+            const idx = y * targetW + x;
+            const oldVal = gray[idx];
+            const newVal = oldVal < 132 ? 0 : 255;
+            const err = oldVal - newVal;
+
+            const p = idx * 4;
+            if (newVal === 0) {
+              od[p] = 43; od[p + 1] = 41; od[p + 2] = 38; od[p + 3] = 255;
+            } else {
+              od[p] = 250; od[p + 1] = 247; od[p + 2] = 242; od[p + 3] = 255;
+            }
+
+            const spread = (dx, dy, weight) => {
+              const nx = x + (reverse ? -dx : dx);
+              const ny = y + dy;
+              if (nx >= 0 && nx < targetW && ny >= 0 && ny < targetH) {
+                gray[ny * targetW + nx] += err * weight;
+              }
+            };
+            spread(1, 0, 7 / 16);
+            spread(-1, 1, 3 / 16);
+            spread(0, 1, 5 / 16);
+            spread(1, 1, 1 / 16);
+          }
+        }
+        ctx.putImageData(out, 0, 0);
+      }
+      canvas.dataset.rendered = '1';
+      canvas.dataset.autoInverted = shouldInvert ? '1' : '0';
+    }
+
+    /**
+     * ==================== 严格指定的 5 句王鹤棣真实语录 ====================
+     */
+    const THERMAL_QUOTES = [
+      "即使今天有乌云，但是乌云缝隙里面的夕阳，依然很灿烂。",
+      "人生就一个干字，要么去海里当鲨鱼，要么去菜市场里当咸鱼。",
+      "热爱生活，轻松面对人生，认真对待工作的同时，也需要过得开心。",
+      "戒骄戒躁，春去秋来，我耐心地等麦熟。",
+      "我们就在各自的道路上，为自己的梦想一起战斗。"
+    ];
+
+    /**
+     * ==================== 4 卷数据 (12 节完整内容) ====================
+     */
+    const VOLUMES = [
+      {
+        vol: '01',
+        years: '1998—2016',
+        name: '乐山少年',
+        items: [
+          {
+            no: '001',
+            title: '乐山 · 出生',
+            qty: '1',
+            amt: '无价',
+            main: '出生自带合十技能，像是给全世界拜了个早年。',
+            expand: '四川乐山，1998 年 12 月 20 日。一个调皮蛋出生了，世界从此变得喧闹。',
+            meta: [['BIRTH', '1998.12.20'], ['PLACE', '四川省乐山市'], ['AMOUNT', 'PRICELESS']],
+            hint: '点击小像切换 3 种姿势'
+          },
+          {
+            no: '002',
+            title: '篮球场 · 校队控卫',
+            qty: '1',
+            amt: '0.00',
+            main: '初高中校队主力，控卫兼小前锋。偶像是詹姆斯。',
+            expand: '那时候还没人叫他"月尊"，场上只叫他"传球"。',
+            meta: [['POSITION', '控卫/小前锋'], ['IDOL', 'LeBron James'], ['AMOUNT', '0.00']],
+            hint: '点击篮球 · 弹跳入框'
+          },
+          {
+            no: '003',
+            title: '西南航空 · 形象大使',
+            qty: '1',
+            amt: '0.00',
+            main: '被选中成为学校形象大使，为空乘专业代言。',
+            expand: '理想是飞上天，后来真的飞了——只是飞进了片场。',
+            meta: [['SCHOOL', '西南航空专修学院'], ['ROLE', '形象大使'], ['AMOUNT', '0.00']],
+            hint: '点击画面 · 看小飞机划过云层'
+          }
+        ]
+      },
+      {
+        vol: '02',
+        years: '2017—2021',
+        name: '初露锋芒',
+        items: [
+          {
+            no: '004',
+            title: '超次元偶像 · 总冠军',
+            qty: '1',
+            amt: '0.00',
+            main: '2017 年拿下总冠军，正式出道。',
+            expand: '从三万多人里被挑出来——恭喜你，抽到了"道明寺"这张卡。',
+            meta: [['YEAR', '2017'], ['TITLE', '总冠军'], ['AMOUNT', '0.00']],
+            hint: '点击奖杯 · 翻转出“出道即主角”'
+          },
+          {
+            no: '005',
+            title: '流星花园 · 道明寺',
+            qty: '1',
+            amt: '0.00',
+            main: '2018，新 F4，道明寺。',
+            expand: '那一年全亚洲都在下流星雨，他在雨里第一次被叫"少爷"。',
+            meta: [['YEAR', '2018'], ['ROLE', '道明寺'], ['AMOUNT', '0.00']],
+            hint: '点击菠萝头 · 触发流星雨划过'
+          },
+          {
+            no: '006',
+            title: '遇龙 · 尉迟龙炎',
+            qty: '1',
+            amt: '0.00',
+            main: '2021，尉迟龙炎。一条等了三世的龙。',
+            expand: '戏里等了三世，戏外磨了好几年。等角色和练演技，他都没白费功夫。',
+            meta: [['YEAR', '2021'], ['ROLE', '尉迟龙炎'], ['AMOUNT', '0.00']],
+            hint: '点击小龙 · 飘落三世樱花'
+          }
+        ]
+      },
+      {
+        vol: '03',
+        years: '2022—2023',
+        name: '烟火与高光',
+        items: [
+          {
+            no: '007',
+            title: '炸串 · 童年无限量',
+            qty: '∞',
+            amt: '无价',
+            main: '爸妈的油炸店，管够。',
+            expand: '小时候在店门口吃，长大回店里帮着炸。别人回老家是休息，他回老家是上班——炸串那种上班。',
+            meta: [['SHOP', '油炸店'], ['QTY', '∞'], ['AMOUNT', 'PRICELESS']],
+            hint: '点击炸串 · 冒出“再加一串 +1”'
+          },
+          {
+            no: '008',
+            title: '苍兰诀 · 东方青苍',
+            qty: '1',
+            amt: '0.00',
+            main: '2022，东方青苍。三界第一，月尊大人。',
+            expand: '演到后来，没人分得清是他像东方青苍，还是东方青苍像他。',
+            meta: [['YEAR', '2022'], ['ROLE', '东方青苍'], ['AMOUNT', '0.00']],
+            hint: '点击切换「本座 vs 棣棣」'
+          },
+          {
+            no: '009',
+            title: '以爱为营 · 三个角色，三种体验',
+            qty: '3',
+            amt: '0.00',
+            main: '白马帅、程嘉树、时宴——一年交了三份答卷。',
+            expand: '白马帅在职场摸爬，程嘉树在战火里读书，时宴在都市里克制地喜欢——这一年，他没空演重复的自己。',
+            meta: [['YEAR', '2023'], ['ROLES', '白马帅·程嘉树·时宴'], ['AMOUNT', '0.00']],
+            hint: '点击切换三个角色剪影标签'
+          }
+        ]
+      },
+      {
+        vol: '04',
+        years: '2024—2026',
+        name: '热爱与光芒',
+        items: [
+          {
+            no: '010',
+            title: '大奉打更人 · 许七安',
+            qty: '1',
+            amt: '0.00',
+            main: '2024，许七安。一个打更人，把"正义"打进了夜里。',
+            expand: '路见不平，他从不绕道。许七安的字典里，堂堂正正。',
+            meta: [['YEAR', '2024'], ['ROLE', '许七安'], ['AMOUNT', '0.00']],
+            hint: '点击铜锣 · 敲响打更声波'
+          },
+          {
+            no: '011',
+            title: '篮球 · NBA · 热爱',
+            qty: '∞',
+            amt: '0.00',
+            main: '2024，NBA 全明星名人赛，上场 21 分钟，18 分。',
+            expand: '穿着偶像的 23 号，打进自己的 18 分。他从乐山球场打到了全明星破纪录。这份热爱没上过热搜，但从来没下过场。',
+            meta: [['QTY', '∞'], ['ITEM', '热爱'], ['AMOUNT', '0.00']],
+            hint: '点击 23 号球衣 · 触发三分庆祝动画'
+          },
+          {
+            no: '012',
+            title: '小太阳继续发光 · 真诚 · 热爱',
+            qty: '∞',
+            amt: '无价',
+            main: '28 岁的答案很简单——脚踏实地，好好演戏。',
+            expand: '有的角色落了幕，有的角色还在幕布之后。他带着一身真诚、热血与热爱往前走，像乐山升起的太阳，不急着正午，只是一直在亮。',
+            meta: [['QTY', '∞'], ['AMOUNT', 'PRICELESS']],
+            hint: '点击小太阳 · 绽放光芒'
+          }
+        ]
+      }
+    ];
+
+    const savedFeedCount = Number((() => {
+      try { return localStorage.getItem('dylan28_feed_count') || '0'; } catch (_) { return '0'; }
+    })());
+
+    const state = {
+      currentVol: -1, // -1: 首页, 0..3: 4卷, 4: 028总账
+      maxUnlockedVol: -1,
+      feedCount: Number.isFinite(savedFeedCount) ? savedFeedCount : 0,
+      isBusy: false,
+      collectedVols: [],
+      uploadTarget: null,
+      ch1Img: null,
+      ch1Mode: 'halftone',
+      stubImg: null,
+      stubMode: 'halftone',
+      currentQuoteIdx: 0,
+      serialNo: '2026-1220-' + String(Math.floor(1000 + Math.random() * 9000)),
+      lastExport: null
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.add('opacity-0'), 2100);
+    }
+
+    function haptic(pattern = 8) {
+      if ('vibrate' in navigator && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        navigator.vibrate(pattern);
+      }
+    }
+
+    function updateChapterNav() {
+      const nav = $('chapterNav');
+      if (!nav) return;
+      nav.classList.toggle('hidden', state.currentVol < 0);
+      nav.querySelectorAll('[data-chapter]').forEach((button) => {
+        const index = Number(button.dataset.chapter);
+        const unlocked = index <= state.maxUnlockedVol;
+        button.disabled = !unlocked;
+        button.classList.toggle('is-unlocked', unlocked);
+        button.classList.toggle('is-active', index === state.currentVol);
+        button.classList.toggle('is-collected', index < 4 && state.collectedVols.includes(index));
+        if (index === state.currentVol) {
+          button.setAttribute('aria-current', 'step');
+        } else {
+          button.removeAttribute('aria-current');
+        }
+      });
+    }
+
+    function closeExportPreview() {
+      const modal = $('exportModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openExportPreview(result) {
+      if (!result || !result.dataUrl) return;
+      state.lastExport = result;
+      const isWeChat = /MicroMessenger/i.test(navigator.userAgent);
+      const img = $('exportPreviewImg');
+      const download = $('downloadExportBtn');
+      const share = $('shareExportBtn');
+      const hint = $('exportHint');
+      const modal = $('exportModal');
+
+      img.src = result.dataUrl;
+      download.href = result.dataUrl;
+      download.download = result.filename;
+      $('exportMeta').textContent = `${result.width} × ${result.height} · PNG`;
+      $('exportTitle').textContent = result.title || '保存你的足迹票据';
+
+      const canShare = Boolean(navigator.share);
+      share.hidden = !canShare;
+      modal.querySelector('.export-actions').style.gridTemplateColumns = canShare ? '1fr 1fr' : '1fr';
+      hint.textContent = isWeChat
+        ? '微信内请先长按图片保存；若无法保存，请点右上角“…”选择“在浏览器打开”。'
+        : '长按上方图片可直接保存；也可以使用下方按钮分享或下载。';
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      haptic(12);
+    }
+
+    async function shareCurrentExport() {
+      const result = state.lastExport;
+      if (!result) return;
+      try {
+        const response = await fetch(result.dataUrl);
+        const blob = await response.blob();
+        const file = new File([blob], result.filename, { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: '王鹤棣 · 28岁奇妙足迹',
+            text: '我的28岁生日足迹票据'
+          });
+          return;
+        }
+        showToast('当前浏览器不支持直接分享，请长按图片保存');
+      } catch (error) {
+        if (error && error.name !== 'AbortError') {
+          showToast('分享未完成，请长按图片保存');
+        }
+      }
+    }
+
+    /**
+     * ==================== 背景墙低饱和度氛围光晕投影 ====================
+     */
+    function updateWallProjection(volIdx) {
+      const wall = $('wallProjection');
+      if (volIdx === 0) {
+        // 乐山暖阳
+        wall.innerHTML = `<svg width="260" height="160" viewBox="0 0 260 160" fill="none" opacity="0.24"><circle cx="130" cy="70" r="46" stroke="#8F6D32" stroke-width="1.5" stroke-dasharray="4 6"/><path d="M20 135 Q85 88 140 120 T245 108" stroke="#6C6860" stroke-width="1.5"/></svg>`;
+      } else if (volIdx === 1) {
+        // 片场微光
+        wall.innerHTML = `<svg width="260" height="160" viewBox="0 0 260 160" fill="none" opacity="0.22"><line x1="210" y1="20" x2="120" y2="95" stroke="#6C6860" stroke-width="1.5"/><line x1="175" y1="15" x2="105" y2="72" stroke="#8F6D32" stroke-width="1.2"/><circle cx="70" cy="60" r="18" stroke="#6C6860" stroke-width="1.2" stroke-dasharray="3 4"/></svg>`;
+      } else if (volIdx === 2) {
+        // 月尊紫外光晕
+        wall.innerHTML = `<svg width="260" height="160" viewBox="0 0 260 160" fill="none" opacity="0.24"><path d="M150 32 A34 34 0 1 1 112 84 A26 26 0 1 0 150 32 Z" fill="#864DFF" opacity="0.24"/><circle cx="88" cy="108" r="24" stroke="#C84B3B" stroke-width="1.2" stroke-dasharray="3 5"/></svg>`;
+      } else if (volIdx === 3) {
+        // 球场星光
+        wall.innerHTML = `<svg width="260" height="160" viewBox="0 0 260 160" fill="none" opacity="0.24"><circle cx="130" cy="80" r="36" fill="#E58C42" opacity="0.18"/><text x="130" y="92" text-anchor="middle" font-size="38" font-family="monospace" fill="#6C6860" opacity="0.35">23</text></svg>`;
+      } else if (volIdx === 4) {
+        // 28岁庆典光晕
+        wall.innerHTML = `<svg width="260" height="160" viewBox="0 0 260 160" fill="none" opacity="0.25"><circle cx="130" cy="78" r="50" fill="#C94A78" opacity="0.12"/><text x="130" y="94" text-anchor="middle" font-size="48" font-family="monospace" fill="#8F6D32" opacity="0.32">28</text></svg>`;
+      } else {
+        wall.innerHTML = '';
+      }
+    }
+
+    /**
+     * ==================== 12 节单色网点插画 SVG ====================
+     */
+    function getIllustrationSVG(no) {
+      switch (no) {
+        case '001':
+          return `
+            <div id="ch1DefaultWrap" class="flex flex-col items-center justify-center w-full h-full py-2">
+              <svg id="svg001" width="144" height="118" viewBox="0 0 144 118" fill="none">
+                <circle cx="72" cy="46" r="24" fill="url(#halftoneLight)" stroke="#2B2926" stroke-width="2.4"/>
+                <circle cx="64" cy="46" r="2.2" fill="#2B2926"/><circle cx="80" cy="46" r="2.2" fill="#2B2926"/>
+                <path d="M68 53 Q72 56 76 53" stroke="#2B2926" stroke-width="2" stroke-linecap="round"/>
+                <path d="M58 28 Q62 21 67 27 M70 25 Q74 18 79 25" stroke="#2B2926" stroke-width="2" stroke-linecap="round"/>
+                <path d="M54 70 C54 64 90 64 90 70 L94 98 C94 102 50 102 50 98 Z" fill="url(#halftoneMid)" stroke="#2B2926" stroke-width="2.4"/>
+                <g id="pose001">
+                  <path d="M54 76 L67 84 L72 74 L77 84 L90 76" stroke="#2B2926" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <text x="72" y="114" text-anchor="middle" font-size="10" fill="#6C6860" font-family="monospace">POSE 1/3 · 合十拜年</text>
+                </g>
+              </svg>
+            </div>
+            <div id="ch1PhotoWrap" class="hidden flex-col items-center justify-center w-full py-2">
+              <canvas id="ch1PhotoCanvas" class="rounded border border-[#D4CDC2]"></canvas>
+              <div class="flex gap-2 mt-2">
+                <button type="button" id="ch1ModeBtn" class="px-2 py-0.5 rounded text-[9.5px] bg-[#2B2926] text-[#FAF7F2]">切换点阵/网点</button>
+                <button type="button" id="ch1ResetBtn" class="px-2 py-0.5 rounded text-[9.5px] border border-[#9E988D] text-[#6C6860]">恢复小像</button>
+              </div>
+            </div>`;
+        case '002':
+          return `
+            <svg width="168" height="122" viewBox="0 0 168 122" fill="none">
+              <rect x="116" y="18" width="34" height="24" rx="2" fill="url(#halftoneLight)" stroke="#2B2926" stroke-width="2.2"/>
+              <line x1="112" y1="38" x2="132" y2="38" stroke="#C84B3B" stroke-width="2.8" stroke-linecap="round"/>
+              <path d="M114 38 L117 54 L128 54 L130 38" stroke="#2B2926" stroke-width="1.6" stroke-dasharray="3 2"/>
+              <g id="ball002">
+                <circle cx="54" cy="76" r="18" fill="url(#halftoneMid)" stroke="#2B2926" stroke-width="2.4"/>
+                <path d="M36 76 Q54 70 72 76 M54 58 Q48 76 54 94" stroke="#2B2926" stroke-width="1.8"/>
+              </g>
+              <line x1="22" y1="108" x2="148" y2="108" stroke="#2B2926" stroke-width="1.5" stroke-dasharray="4 4"/>
+            </svg>`;
+        case '003':
+          return `
+            <svg width="168" height="122" viewBox="0 0 168 122" fill="none">
+              <rect x="46" y="20" width="76" height="86" rx="4" fill="url(#halftoneLight)" stroke="#2B2926" stroke-width="2.2"/>
+              <circle cx="84" cy="52" r="14" fill="#FAF7F2" stroke="#2B2926" stroke-width="2.2"/>
+              <path d="M64 94 C64 76 104 76 104 94" fill="url(#halftoneMid)" stroke="#2B2926" stroke-width="2.2"/>
+              <path d="M84 68 L80 78 L84 84 L88 78 Z" fill="#C84B3B"/>
+              <g id="plane003">
+                <path d="M22 44 L44 36 L38 50 L32 45 Z" fill="#2B2926"/>
+                <line x1="10" y1="48" x2="26" y2="43" stroke="#6C6860" stroke-width="1.4" stroke-dasharray="3 2"/>
+              </g>
+            </svg>`;
+        case '004':
+          return `
+            <svg width="168" height="122" viewBox="0 0 168 122" fill="none">
+              <g id="trophy004">
+                <path d="M62 24 H106 V48 C106 66 96 76 84 76 C72 76 62 66 62 48 Z" fill="url(#halftoneMid)" stroke="#2B2926" stroke-width="2.4"/>
+                <path d="M62 32 H50 C50 48 56 54 62 54 M106 32 H118 C118 48 112 54 106 54" stroke="#2B2926" stroke-width="2.2"/>
+                <line x1="84" y1="76" x2="84" y2="94" stroke="#2B2926" stroke-width="3"/>
+                <rect x="64" y="94" width="40" height="10" rx="2" fill="#2B2926"/>
+              </g>
+              <g id="badge004" opacity="0" style="transition:opacity .3s">
+                <rect x="34" y="42" width="100" height="32" rx="4" fill="#FAF7F2" stroke="#C84B3B" stroke-width="2.2" transform="rotate(-7 84 58)"/>
+                <text x="84" y="62" text-anchor="middle" font-size="13" font-weight="bold" fill="#C84B3B" transform="rotate(-7 84 58)">出道即主角</text>
+              </g>
+            </svg>`;
+        case '005':
+          return `
+            <svg width="168" height="122" viewBox="0 0 168 122" fill="none">
+              <g id="meteors005">
+                <line x1="138" y1="16" x2="114" y2="38" stroke="#2B2926" stroke-width="2" stroke-linecap="round"/>
+                <line x1="48" y1="22" x2="28" y2="40" stroke="#6C6860" stroke-width="1.6" stroke-linecap="round"/>
+              </g>
+              <path d="M64 46 L72 22 L80 40 L88 18 L94 40 L104 24 L106 46 Z" fill="url(#halftoneMid)" stroke="#2B2926" stroke-width="2.2" stroke-linejoin="round"/>
+              <circle cx="84" cy="68" r="22" fill="url(#halftoneLight)" stroke="#2B2926" stroke-width="2.4"/>
+              <line x1="74" y1="64" x2="80" y2="66" stroke="#2B2926" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="94" y1="64" x2="88" y2="66" stroke="#2B2926" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="77" cy="70" r="2" fill="#2B2926"/><circle cx="91" cy="70" r="2" fill="#2B2926"/>
+              <path d="M78 79 Q84 76 90 79" stroke="#2B2926" stroke-width="2" stroke-linecap="round"/>
+            </svg>`;
+        case '006':
+          return `
+            <svg width="168" height="122" viewBox="0 0 168 122" fill="none">
+              <path d="M40 84 C44 48 72 34 86 52 C100 70 116 64 128 38" stroke="#2B2926" stroke-width="4" stroke-linecap="round" fill="none"/>
+              <circle cx="128" cy="38" r="10" fill="url(#halftoneMid)" stroke="#2B2926" stroke-width="2.2"/>
+              <path d="M124 28 L120 18 M132 28 L138 18" stroke="#2B2926" stroke-width="2" stroke-linecap="round"/>
+              <g id="petals006">
+                <circle cx="46" cy="32" r="4" fill="url(#halftoneAccent)"/>
+                <circle cx="96" cy="24" r="3.5" fill="url(#halftoneAccent)"/>
+                <circle cx="120" cy="88" r="4.5" fill="url(#halftoneAccent)"/>
+              </g>
+            </svg>`;
+        case '007':
+          return `
+            <svg width="168" height="122" viewBox="0 0 168 122" fill="none">
+              <g transform="rotate(-14 84 62)">
+                <line x1="60" y1="98" x2="96" y2="24" stroke="#2B2926" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="88" cy="40" r="8" fill="url(#halftoneMid)" stroke="#2B2926" stroke-width="2"/>
+                <rect x="70" y="50" width="16" height="12" rx="3" fill="url(#halftoneAccent)" stroke="#2B2926" stroke-width="2"/>
+                <circle cx="70" cy="74" r="7" fill="url(#halftoneLight)" stroke="#2B2926" stroke-width="2"/>
+              </g>
+              <g transform="rotate(14 84 62)">
+                <line x1="108" y1="98" x2="72" y2="24" stroke="#2B2926" stroke-width="2.4" stroke-linecap="round"/>
+                <rect x="76" y="34" width="15" height="12" rx="3" fill="url(#halftoneLight)" stroke="#2B2926" stroke-width="2"/>
+                <circle cx="92" cy="58" r="8" fill="url(#halftoneMid)" stroke="#2B2926" stroke-width="2"/>
+              </g>
+              <text id="skewerCountLabel" x="84" y="114" text-anchor="middle" font-size="10" font-family="monospace" fill="#C84B3B">QTY: ∞</text>
+            </svg>`;
+        case '008':
+          return `
+            <svg width="168" height="122" viewBox="0 0 168 122" fill="none">
+              <path d="M132 20 A16 16 0 1 1 114 44 A12 12 0 1 0 132 20 Z" fill="url(#halftoneMid)" stroke="#2B2926" stroke-width="1.8"/>
+              <path id="fire008" d="M36 92 C28 78 38 66 42 54 C48 66 56 76 48 92 Z" fill="url(#halftoneAccent)" stroke="#C84B3B" stroke-width="1.8"/>
+              <circle cx="84" cy="60" r="24" fill="url(#halftoneLight)" stroke="#2B2926" stroke-width="2.4"/>
+              <g id="face008">
+                <line x1="73" y1="54" x2="80" y2="57" stroke="#2B2926" stroke-width="2.4" stroke-linecap="round"/>
+                <line x1="95" y1="54" x2="88" y2="57" stroke="#2B2926" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="77" cy="61" r="2.2" fill="#2B2926"/><circle cx="91" cy="61" r="2.2" fill="#2B2926"/>
+                <line x1="78" y1="71" x2="90" y2="71" stroke="#2B2926" stroke-width="2.2" stroke-linecap="round"/>
+                <text x="84" y="106" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#2B2926">当前模式：本座 · 月尊</text>
+              </g>
+            </svg>`;
+        case '009':
+          return `
+            <svg width="168" height="122" viewBox="0 0 168 122" fill="none">
+              <rect x="28" y="24" width="112" height="66" rx="8" fill="url(#halftoneLight)" stroke="#2B2926" stroke-width="2.2"/>
+              <text id="role009Name" x="84" y="54" text-anchor="middle" font-size="16" font-weight="bold" fill="#2B2926">白马帅</text>
+              <text id="role009Tag" x="84" y="74" text-anchor="middle" font-size="10" font-family="monospace" fill="#6C6860">1/3 · 职场摸爬</text>
+              <text x="84" y="110" text-anchor="middle" font-size="9.5" font-family="monospace" fill="#9E988D">2023 · THREE ROLES</text>
+            </svg>`;
+        case '010':
+          return `
+            <svg width="168" height="122" viewBox="0 0 168 122" fill="none">
+              <circle id="gongWave010" cx="80" cy="56" r="26" stroke="#C84B3B" stroke-width="2" opacity="0"/>
+              <circle cx="80" cy="56" r="28" fill="url(#halftoneMid)" stroke="#2B2926" stroke-width="2.6"/>
+              <circle cx="80" cy="56" r="10" fill="#FAF7F2" stroke="#2B2926" stroke-width="2"/>
+              <line x1="112" y1="78" x2="138" y2="96" stroke="#2B2926" stroke-width="3.2" stroke-linecap="round"/>
+              <circle cx="110" cy="76" r="6" fill="#2B2926"/>
+              <text x="80" y="108" text-anchor="middle" font-size="10" font-family="monospace" fill="#6C6860">天干物燥 · 小心火烛</text>
+            </svg>`;
+        case '011':
+          return `
+            <svg width="168" height="122" viewBox="0 0 168 122" fill="none">
+              <path d="M56 22 H70 L74 32 H94 L98 22 H112 L118 46 V98 H50 V46 Z" fill="url(#halftoneLight)" stroke="#2B2926" stroke-width="2.4" stroke-linejoin="round"/>
+              <text x="84" y="74" text-anchor="middle" font-size="28" font-weight="bold" font-family="monospace" fill="#2B2926">23</text>
+              <text id="nbaScore011" x="84" y="114" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#C84B3B" font-weight="bold">NBA ALL-STAR · 18 PTS</text>
+            </svg>`;
+        case '012':
+          return `
+            <svg width="168" height="122" viewBox="0 0 168 122" fill="none">
+              <g id="sunRays012" stroke="#C84B3B" stroke-width="2.2" stroke-linecap="round">
+                <line x1="84" y1="12" x2="84" y2="24"/><line x1="84" y1="92" x2="84" y2="104"/>
+                <line x1="38" y1="58" x2="50" y2="58"/><line x1="118" y1="58" x2="130" y2="58"/>
+                <line x1="50" y1="26" x2="58" y2="34"/><line x1="110" y1="82" x2="118" y2="90"/>
+                <line x1="118" y1="26" x2="110" y2="34"/><line x1="58" y1="82" x2="50" y2="90"/>
+              </g>
+              <circle cx="84" cy="58" r="24" fill="url(#halftoneAccent)" stroke="#2B2926" stroke-width="2.4"/>
+              <circle cx="77" cy="55" r="2.2" fill="#2B2926"/><circle cx="91" cy="55" r="2.2" fill="#2B2926"/>
+              <path d="M77 64 Q84 70 91 64" stroke="#2B2926" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>`;
+        default:
+          return '';
+      }
+    }
+
+    /**
+     * ==================== 渲染单卷（3 节宽敞直接展示，无任何折叠） ====================
+     */
+    function renderVolumeHTML(volIndex) {
+      const v = VOLUMES[volIndex];
+      const chaptersHTML = v.items.map((item, idx) => {
+        const visibleMeta = item.meta.filter(([key, value]) => !(key === 'AMOUNT' && value === '0.00'));
+        const amountLabel = item.amt === '0.00' ? '' : ` · AMT ${item.amt}`;
+        const ch1UploadBar = item.no === '001' ? `
+          <div class="mt-2.5 text-center">
+            <button type="button" id="uploadCh1Btn" class="font-mono-r text-[10px] text-[#6C6860] hover:text-[#2B2926] underline underline-offset-4">
+              📷 预览替换001插图
+            </button>
+          </div>` : '';
+
+        return `
+          <section class="chapter-block ${idx > 0 ? 'border-t border-dashed border-[#D4CDC2]' : ''}">
+            <div class="flex items-center justify-between font-mono-r text-[10px] text-[#9E988D] mb-3">
+              <span>RECEIPT ${item.no} / 028</span>
+              <span>QTY ${item.qty}${amountLabel}</span>
+            </div>
+
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <h2 class="text-base font-semibold tracking-[0.06em] text-[#2B2926] leading-relaxed">
+                ${item.title}
+              </h2>
+              <button
+                type="button"
+                class="receipt-save-btn shrink-0"
+                data-save-item="${idx}"
+                aria-label="保存${item.title}单张小票"
+              >
+                保存小票
+              </button>
+            </div>
+
+            <div class="doodle-box flex flex-col items-center justify-center p-3 mb-2" data-doodle="${item.no}">
+              ${getIllustrationSVG(item.no)}
+              <span class="font-mono-r text-[9px] text-[#9E988D] mt-1.5">${item.hint}</span>
+            </div>
+            ${ch1UploadBar}
+
+            <p class="text-[13.5px] font-semibold text-[#2B2926] leading-relaxed mt-5">
+              ${item.main}
+            </p>
+            <p class="story-copy text-[12px] text-[#6C6860] mt-2.5">
+              ${item.expand}
+            </p>
+
+            <div class="mt-5 pt-3 border-t border-dashed border-[#D4CDC2] space-y-1.5 font-mono-r text-[10.5px]">
+              ${visibleMeta.map(([k, val]) => `
+                <div class="flex justify-between gap-2">
+                  <span class="text-[#9E988D]">${k}</span>
+                  <span class="text-[#2B2926] text-right">${val}</span>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        `;
+      }).join('');
+
+      return `
+        <div class="px-6 pt-6 pb-4 text-center border-b border-dashed border-[#D4CDC2]">
+          <p class="font-mono-r text-[9.5px] tracking-[0.2em] text-[#9E988D]">VOL.${v.vol} / 04 · ${v.years}</p>
+          <h3 class="text-sm font-semibold tracking-[0.16em] text-[#2B2926] mt-1">${v.name}</h3>
+          <p class="mt-2 text-[9.5px] leading-relaxed text-[#9E988D]">ARCHIVE ${v.vol} · 三张值得收藏的人生票据</p>
+        </div>
+        ${chaptersHTML}
+        <div class="px-6 pt-2 pb-6 text-center">
+          <div class="bottom-action">
+            <button type="button" id="previewVolumeBtn" class="tactile-btn secondary-action rounded-xl text-[10.5px] font-medium">
+              本卷合集
+            </button>
+            <button type="button" id="bottomTearBtn" class="tactile-btn flex-1 py-3 rounded-xl text-xs font-medium tracking-[0.1em] text-[#2B2926]">
+              ✂ 撕下收藏 · 下一卷
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * ==================== 绑定 12 节插画微交互 ====================
+     */
+    function bindVolumeInteractions(volIndex) {
+      let poseSequence = 0;
+      let roleSequence = 0;
+      const resetTimers = new Map();
+      const roles009 = [
+        ['白马帅', '1/3 · 职场摸爬'],
+        ['程嘉树', '2/3 · 战火读书'],
+        ['时宴', '3/3 · 都市克制']
+      ];
+
+      const scheduleReset = (key, callback, delay) => {
+        clearTimeout(resetTimers.get(key));
+        const timer = setTimeout(() => {
+          resetTimers.delete(key);
+          callback();
+        }, delay);
+        resetTimers.set(key, timer);
+      };
+
+      const setPose = (poseIndex) => {
+        const group = $('pose001');
+        if (!group) return;
+        if (poseIndex === 0) {
+          group.innerHTML = `<path d="M54 76 L67 84 L72 74 L77 84 L90 76" stroke="#2B2926" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="72" y="114" text-anchor="middle" font-size="10" fill="#6C6860" font-family="monospace">POSE 1/3 · 合十拜年</text>`;
+        } else if (poseIndex === 1) {
+          group.innerHTML = `<path d="M54 76 L42 84 L52 92 M90 76 L102 84 L92 92" stroke="#2B2926" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="72" y="114" text-anchor="middle" font-size="10" fill="#6C6860" font-family="monospace">POSE 2/3 · 叉腰神气</text>`;
+        } else {
+          group.innerHTML = `<path d="M54 76 C40 60 54 32 66 28 M90 76 L98 88" stroke="#2B2926" stroke-width="2.4" stroke-linecap="round"/><text x="72" y="114" text-anchor="middle" font-size="10" fill="#6C6860" font-family="monospace">POSE 3/3 · 摸头乖巧</text>`;
+        }
+      };
+
+      const setRole = (roleIndex) => {
+        const name = $('role009Name');
+        const tag = $('role009Tag');
+        if (!name || !tag) return;
+        name.textContent = roles009[roleIndex][0];
+        tag.textContent = roles009[roleIndex][1];
+      };
+
+      document.querySelectorAll('.doodle-box').forEach((box) => {
+        const no = box.dataset.doodle;
+        box.addEventListener('click', (e) => {
+          if (e.target.tagName === 'BUTTON') return;
+
+          if (no === '001') {
+            sfx.playPop(580);
+            const sequence = ++poseSequence;
+            setPose(1);
+            setTimeout(() => { if (sequence === poseSequence) setPose(2); }, 340);
+            setTimeout(() => { if (sequence === poseSequence) setPose(0); }, 880);
+          } else if (no === '002') {
+            sfx.playPop(420);
+            const ball = $('ball002');
+            if (ball) {
+              ball.classList.remove('anim-ball');
+              void ball.offsetWidth;
+              ball.classList.add('anim-ball');
+              scheduleReset('ball002', () => ball.classList.remove('anim-ball'), 860);
+            }
+          } else if (no === '003') {
+            sfx.playPop(660);
+            const plane = $('plane003');
+            if (plane) {
+              plane.classList.remove('anim-plane');
+              void plane.offsetWidth;
+              plane.classList.add('anim-plane');
+              scheduleReset('plane003', () => plane.classList.remove('anim-plane'), 1200);
+            }
+          } else if (no === '004') {
+            sfx.playChime();
+            const badge = $('badge004');
+            if (badge) {
+              badge.style.opacity = '1';
+              scheduleReset('badge004', () => { badge.style.opacity = '0'; }, 1300);
+            }
+          } else if (no === '005') {
+            sfx.playPop(740);
+            const m = $('meteors005');
+            if (m) {
+              m.classList.remove('anim-meteor');
+              void m.offsetWidth;
+              m.classList.add('anim-meteor');
+              scheduleReset('meteors005', () => m.classList.remove('anim-meteor'), 860);
+            }
+          } else if (no === '006') {
+            sfx.playPop(600);
+            const p = $('petals006');
+            if (p) {
+              p.classList.remove('anim-petal');
+              void p.offsetWidth;
+              p.classList.add('anim-petal');
+              scheduleReset('petals006', () => p.classList.remove('anim-petal'), 1340);
+            }
+          } else if (no === '007') {
+            sfx.playPop(640);
+            const lbl = $('skewerCountLabel');
+            if (lbl) {
+              lbl.textContent = 'QTY: ∞ + 1 串';
+              scheduleReset('skewer007', () => { lbl.textContent = 'QTY: ∞'; }, 900);
+            }
+            const pop = document.createElement('span');
+            pop.textContent = '🌶️ 再加一串 +1';
+            pop.className = 'anim-float absolute top-4 right-5 text-xs font-bold text-[#C84B3B] pointer-events-none';
+            box.appendChild(pop);
+            setTimeout(() => pop.remove(), 880);
+          } else if (no === '008') {
+            sfx.playPop(680);
+            const face = $('face008');
+            if (face) {
+              face.innerHTML = `<circle cx="77" cy="58" r="2.4" fill="#2B2926"/><circle cx="91" cy="58" r="2.4" fill="#2B2926"/><path d="M75 68 Q84 76 93 68" stroke="#C84B3B" stroke-width="2.4" stroke-linecap="round"/><text x="84" y="106" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#C84B3B">当前模式：开心棣棣</text>`;
+              scheduleReset('face008', () => {
+                face.innerHTML = `<line x1="73" y1="54" x2="80" y2="57" stroke="#2B2926" stroke-width="2.4" stroke-linecap="round"/><line x1="95" y1="54" x2="88" y2="57" stroke="#2B2926" stroke-width="2.4" stroke-linecap="round"/><circle cx="77" cy="61" r="2.2" fill="#2B2926"/><circle cx="91" cy="61" r="2.2" fill="#2B2926"/><line x1="78" y1="71" x2="90" y2="71" stroke="#2B2926" stroke-width="2.2" stroke-linecap="round"/><text x="84" y="106" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#2B2926">当前模式：本座 · 月尊</text>`;
+              }, 1100);
+            }
+          } else if (no === '009') {
+            sfx.playPop(540);
+            const sequence = ++roleSequence;
+            setRole(1);
+            setTimeout(() => { if (sequence === roleSequence) setRole(2); }, 420);
+            setTimeout(() => { if (sequence === roleSequence) setRole(0); }, 1040);
+          } else if (no === '010') {
+            sfx.playGong();
+            const w = $('gongWave010');
+            if (w) {
+              w.classList.remove('anim-gong');
+              void w.offsetWidth;
+              w.classList.add('anim-gong');
+              scheduleReset('gong010', () => w.classList.remove('anim-gong'), 760);
+            }
+          } else if (no === '011') {
+            sfx.playChime();
+            const pop = document.createElement('span');
+            pop.textContent = '🏀 3 PTS SWISH!';
+            pop.className = 'anim-float absolute top-4 right-5 text-xs font-bold text-[#C84B3B] font-mono-r pointer-events-none';
+            box.appendChild(pop);
+            setTimeout(() => pop.remove(), 880);
+          } else if (no === '012') {
+            sfx.playChime();
+            const rays = $('sunRays012');
+            if (rays) {
+              rays.style.transition = 'transform 0.6s ease';
+              rays.style.transformOrigin = '84px 58px';
+              rays.style.transform = 'rotate(45deg)';
+              scheduleReset('sun012', () => { rays.style.transform = 'rotate(0deg)'; }, 950);
+            }
+          }
+        });
+      });
+
+      const uploadCh1Btn = $('uploadCh1Btn');
+      if (uploadCh1Btn) {
+        uploadCh1Btn.addEventListener('click', () => {
+          state.uploadTarget = 'ch1';
+          $('photoUploadInput').click();
+        });
+      }
+      if (volIndex === 0 && state.ch1Img) {
+        applyCh1Photo();
+      }
+
+      document.querySelectorAll('[data-save-item]').forEach((button) => {
+        button.addEventListener('click', () => {
+          exportReceiptPNG(volIndex, Number(button.dataset.saveItem));
+        });
+      });
+
+      const bottomTearBtn = $('bottomTearBtn');
+      if (bottomTearBtn) {
+        bottomTearBtn.addEventListener('click', tearCurrentVolume);
+      }
+
+      const previewVolumeBtn = $('previewVolumeBtn');
+      if (previewVolumeBtn) {
+        previewVolumeBtn.addEventListener('click', () => exportVolumePNG(volIndex));
+      }
+    }
+
+    function applyCh1Photo() {
+      const defWrap = $('ch1DefaultWrap');
+      const photoWrap = $('ch1PhotoWrap');
+      const canvas = $('ch1PhotoCanvas');
+      if (!defWrap || !photoWrap || !canvas || !state.ch1Img) return;
+      defWrap.classList.add('hidden');
+      photoWrap.classList.remove('hidden');
+      photoWrap.classList.add('flex');
+      renderThermalPhoto(state.ch1Img, canvas, state.ch1Mode);
+      requestAnimationFrame(() => {
+        photoWrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      const modeBtn = $('ch1ModeBtn');
+      const resetBtn = $('ch1ResetBtn');
+      if (modeBtn && !modeBtn._bound) {
+        modeBtn._bound = true;
+        modeBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          state.ch1Mode = state.ch1Mode === 'halftone' ? 'dither' : 'halftone';
+          renderThermalPhoto(state.ch1Img, canvas, state.ch1Mode);
+          sfx.playPop(620);
+        });
+      }
+      if (resetBtn && !resetBtn._bound) {
+        resetBtn._bound = true;
+        resetBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          state.ch1Img = null;
+          photoWrap.classList.add('hidden');
+          photoWrap.classList.remove('flex');
+          defWrap.classList.remove('hidden');
+        });
+      }
+    }
+
+    /**
+     * ==================== 渲染第 028 终极总账 ====================
+     */
+    function renderFinalReceiptHTML() {
+      // 渲染 028 总账时，立刻从 5 句王鹤棣真实语录中随机抽取 1 句
+      state.currentQuoteIdx = Math.floor(Math.random() * THERMAL_QUOTES.length);
+      const quoteText = THERMAL_QUOTES[state.currentQuoteIdx];
+
+      return `
+        <div class="px-6 pt-7 pb-5 text-center border-b border-dashed border-[#D4CDC2]">
+          <span class="inline-block font-mono-r text-[9px] tracking-[0.14em] px-2.5 py-0.5 rounded bg-[#C94A78]/12 text-[#C94A78] mb-2.5">
+            WARNING: AGE 27 ROLL ENDING — LOADING AGE 28
+          </span>
+          <h2 class="text-base font-semibold tracking-[0.16em] text-[#2B2926]">028 · 终极总账</h2>
+          <p class="font-mono-r text-[10px] text-[#9E988D] mt-1">1998.12.20 — 2026.12.20</p>
+        </div>
+
+        <!-- 28岁生日蛋糕点/吹蜡烛互动 -->
+        <div class="px-6 py-7 text-center border-b border-dashed border-[#D4CDC2]">
+          <div id="cakeBox" class="doodle-box flex flex-col items-center justify-center py-4 px-3">
+            <svg width="160" height="120" viewBox="0 0 160 120" fill="none">
+              <g id="candleFlames">
+                <path d="M68 24 C64 18 68 10 68 10 C68 10 72 18 68 24 Z" fill="#C84B3B"/>
+                <path d="M92 24 C88 18 92 10 92 10 C92 10 96 18 92 24 Z" fill="#C84B3B"/>
+              </g>
+              <g id="candleSmoke" opacity="0">
+                <path d="M68 24 Q64 16 70 10 M92 24 Q96 16 90 10" stroke="#9E988D" stroke-width="1.6" stroke-linecap="round"/>
+              </g>
+              <text x="68" y="45" text-anchor="middle" font-size="16" font-weight="bold" font-family="monospace" fill="#2B2926">2</text>
+              <text x="92" y="45" text-anchor="middle" font-size="16" font-weight="bold" font-family="monospace" fill="#2B2926">8</text>
+              <rect x="42" y="50" width="76" height="44" rx="6" fill="url(#halftoneLight)" stroke="#2B2926" stroke-width="2.4"/>
+              <path d="M42 64 Q54 72 66 64 T90 64 T118 64" stroke="#2B2926" stroke-width="2" fill="none"/>
+              <line x1="30" y1="96" x2="130" y2="96" stroke="#2B2926" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+            <p id="cakeStatusText" class="text-[11.5px] font-medium text-[#6C6860] mt-2">
+              点击蛋糕 · 吹灭 28 岁生日蜡烛
+            </p>
+          </div>
+        </div>
+
+        <!-- 5 选 1 随机「指温热敏显影区」 -->
+        <div class="px-6 py-7 border-b border-dashed border-[#D4CDC2]">
+          <div class="mb-2.5">
+            <span class="font-mono-r text-[9.5px] text-[#6C6860]">指温热敏显影区</span>
+          </div>
+          <div id="thermalBox" class="relative w-full min-h-[132px] rounded-lg border border-dashed border-[#C7BFB4] bg-[#F4F0E8] overflow-hidden flex items-center justify-center px-5 py-5">
+            <div class="thermal-reveal-content text-center pointer-events-none">
+              <p id="thermalQuoteText" class="text-[13px] leading-relaxed font-medium text-[#2B2926]">
+                ${quoteText}
+              </p>
+            </div>
+            <canvas id="thermalCanvas" class="absolute inset-0 z-[2] w-full h-full cursor-crosshair touch-none"></canvas>
+          </div>
+          <div class="mt-3 flex justify-center">
+            <button
+              id="nextQuoteBtn"
+              type="button"
+              class="tactile-btn px-4 py-1.5 rounded-full text-[11px] font-medium text-[#2B2926] tracking-wide"
+            >
+              ↻ 换一张热敏纸
+            </button>
+          </div>
+        </div>
+
+        <!-- 总账明细 -->
+        <div class="px-6 py-6 border-b border-dashed border-[#D4CDC2] relative font-mono-r space-y-2">
+          <div class="flex justify-between text-xs text-[#6C6860]">
+            <span>SUBTOTAL</span><span>0.00</span>
+          </div>
+          <div class="flex justify-between text-xs text-[#6C6860]">
+            <span>TAX</span><span>0.00</span>
+          </div>
+          <div class="flex justify-between text-sm font-bold text-[#2B2926] pt-2 border-t border-[#2B2926]/25">
+            <span>TOTAL</span><span>28 YEARS</span>
+          </div>
+          <div class="flex justify-between text-xs text-[#2B2926] font-semibold">
+            <span>AMOUNT PAID</span><span>PRICELESS</span>
+          </div>
+          <div class="flex justify-between text-xs text-[#6C6860]">
+            <span>CHANGE DUE</span><span>更多好角色</span>
+          </div>
+
+          <div id="verifiedStamp" class="stamp-seal absolute right-5 top-8 border-2 border-[#C84B3B] text-[#C84B3B] rounded px-2 py-0.5 text-center bg-[#FAF7F2]/85">
+            <div class="text-[9.5px] font-bold tracking-widest">28TH VERIFIED</div>
+            <div class="text-[9px] font-bold">快乐已核销</div>
+          </div>
+        </div>
+
+        <!-- 条形码扫码彩蛋 -->
+        <div class="px-6 py-6 text-center border-b border-dashed border-[#D4CDC2]">
+          <div id="barcodeBox" class="relative inline-block px-3 py-2 rounded-lg cursor-pointer hover:bg-[#EAE4DC]/50 transition-colors">
+            <div id="laserBar" class="laser-bar"></div>
+            <svg width="212" height="44" viewBox="0 0 212 44" class="mx-auto">
+              <g fill="#2B2926">
+                <rect x="2" y="0" width="3" height="44"/><rect x="8" y="0" width="2" height="44"/>
+                <rect x="13" y="0" width="5" height="44"/><rect x="21" y="0" width="2" height="44"/>
+                <rect x="26" y="0" width="4" height="44"/><rect x="34" y="0" width="2" height="44"/>
+                <rect x="39" y="0" width="6" height="44"/><rect x="48" y="0" width="2" height="44"/>
+                <rect x="54" y="0" width="3" height="44"/><rect x="60" y="0" width="5" height="44"/>
+                <rect x="68" y="0" width="2" height="44"/><rect x="74" y="0" width="4" height="44"/>
+                <rect x="81" y="0" width="2" height="44"/><rect x="86" y="0" width="6" height="44"/>
+                <rect x="95" y="0" width="3" height="44"/><rect x="101" y="0" width="2" height="44"/>
+                <rect x="107" y="0" width="5" height="44"/><rect x="115" y="0" width="2" height="44"/>
+                <rect x="120" y="0" width="4" height="44"/><rect x="127" y="0" width="2" height="44"/>
+                <rect x="133" y="0" width="6" height="44"/><rect x="142" y="0" width="2" height="44"/>
+                <rect x="147" y="0" width="3" height="44"/><rect x="153" y="0" width="5" height="44"/>
+                <rect x="161" y="0" width="2" height="44"/><rect x="167" y="0" width="4" height="44"/>
+                <rect x="174" y="0" width="2" height="44"/><rect x="180" y="0" width="5" height="44"/>
+                <rect x="188" y="0" width="3" height="44"/><rect x="194" y="0" width="2" height="44"/>
+                <rect x="200" y="0" width="4" height="44"/><rect x="207" y="0" width="3" height="44"/>
+              </g>
+            </svg>
+            <div class="font-mono-r text-[11px] tracking-[0.26em] text-[#2B2926] mt-1.5">1 99812 200000 6</div>
+          </div>
+          <p id="barcodeEggText" class="font-mono-r text-[10px] text-[#9E988D] mt-1">
+            [ 点击条形码 · 扫码核销彩蛋 ]
+          </p>
+        </div>
+
+        <!-- 底部专属存根定制与撕票导出 -->
+        <div class="px-6 py-6">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold tracking-[0.08em] text-[#2B2926]">28岁生日足迹•专属存根</span>
+            <span class="font-mono-r text-[9.5px] text-[#9E988D]">NO.${state.serialNo}</span>
+          </div>
+
+          <input
+            id="fanNameInput"
+            type="text"
+            maxlength="14"
+            placeholder="输入你的昵称（选填，默认：兄棣伙）"
+            class="w-full bg-[#F3EEE5] border border-[#D4CDC2] rounded-lg px-3 py-2 text-xs text-[#2B2926] placeholder-[#9E988D] focus:outline-none focus:border-[#6C6860] mb-3"
+          />
+
+          <!-- 粉丝照片上传并实时转热敏点阵 -->
+          <div class="mb-4">
+            <button type="button" id="uploadStubBtn" class="tactile-btn w-full py-2.5 rounded-lg text-[11px] text-[#6C6860] flex items-center justify-center gap-1.5">
+              <span>📷 上传你的照片 · 实时转热敏点阵插画</span>
+            </button>
+            <div id="stubPreviewWrap" class="hidden mt-3 flex-col items-center">
+              <canvas id="stubPreviewCanvas" class="rounded border border-[#D4CDC2]"></canvas>
+              <div class="flex gap-2 mt-2">
+                <button type="button" id="stubModeBtn" class="px-2.5 py-0.5 rounded text-[10px] bg-[#2B2926] text-[#FAF7F2]">切换 网点 / 点阵</button>
+                <button type="button" id="stubClearBtn" class="px-2.5 py-0.5 rounded text-[10px] border border-[#9E988D] text-[#6C6860]">移除照片</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 横向滑动撕票生成存根 -->
+          <div id="stubTearTrack" class="tear-track relative w-full h-11 rounded-full flex items-center px-1.5 select-none overflow-hidden mb-2.5">
+            <div id="stubTearThumb" class="tear-thumb w-9 h-9 rounded-full flex items-center justify-center text-sm cursor-grab active:cursor-grabbing z-10">
+              ✂
+            </div>
+            <span class="w-full text-center text-[11px] text-[#6C6860] pointer-events-none tracking-wider pr-4">
+              向右滑动 · 撕下并保存专属存根 →
+            </span>
+          </div>
+
+          <button type="button" id="exportStubBtn" class="w-full py-2 text-[11px] text-[#6C6860] hover:text-[#2B2926] underline underline-offset-4">
+            或预览并保存高清 PNG 存根
+          </button>
+        </div>
+      `;
+    }
+
+    /**
+     * ==================== 绑定第 028 终极总账交互 ====================
+     */
+    function bindFinalInteractions() {
+      // 1. 吹/点 28岁生日蜡烛
+      let cakeResetTimer = null;
+      $('cakeBox').addEventListener('click', () => {
+        const flames = $('candleFlames');
+        const smoke = $('candleSmoke');
+        const txt = $('cakeStatusText');
+        clearTimeout(cakeResetTimer);
+        sfx.playBlow();
+        flames.style.opacity = '0';
+        smoke.style.opacity = '1';
+        smoke.classList.remove('anim-smoke');
+        void smoke.offsetWidth;
+        smoke.classList.add('anim-smoke');
+        txt.textContent = '许愿成功，祝鹤棣28岁生日快乐';
+        txt.classList.add('text-[#C84B3B]');
+        cakeResetTimer = setTimeout(() => {
+          flames.style.opacity = '1';
+          smoke.style.opacity = '0';
+          smoke.classList.remove('anim-smoke');
+          txt.textContent = '点击蛋糕 · 吹灭 28 岁生日蜡烛';
+          txt.classList.remove('text-[#C84B3B]');
+        }, 1700);
+      });
+
+      // 2. 指温热敏显影 Canvas（擦除 > 35% 自动清晰淡出 + 换一张热敏纸切换不同语录）
+      const box = $('thermalBox');
+      const cv = $('thermalCanvas');
+      const ctx = cv.getContext('2d', { willReadFrequently: true });
+      let rubbing = false;
+      let revealed = false;
+      let strokeTicks = 0;
+
+      const finishReveal = () => {
+        if (revealed) return;
+        revealed = true;
+        $('thermalQuoteText').parentElement.classList.add('revealed');
+        cv.style.transition = 'opacity 0.55s ease';
+        cv.style.opacity = '0';
+        cv.style.pointerEvents = 'none';
+        sfx.playChime();
+      };
+
+      const checkRevealProgress = () => {
+        if (revealed) return;
+        const imgData = ctx.getImageData(0, 0, cv.width, cv.height).data;
+        let cleared = 0;
+        let total = 0;
+        const step = 16;
+        for (let i = 3; i < imgData.length; i += 4 * step) {
+          total++;
+          if (imgData[i] < 128) cleared++;
+        }
+        if (total > 0 && cleared / total >= 0.35) {
+          finishReveal();
+        }
+      };
+
+      const resetThermalCanvas = () => {
+        revealed = false;
+        strokeTicks = 0;
+
+        const quoteText = THERMAL_QUOTES[state.currentQuoteIdx];
+        $('thermalQuoteText').textContent = quoteText;
+        $('thermalQuoteText').parentElement.classList.remove('revealed');
+
+        const dpr = window.devicePixelRatio || 1;
+        const rect = box.getBoundingClientRect();
+        cv.width = Math.max(rect.width, 260) * dpr;
+        cv.height = Math.max(rect.height, 132) * dpr;
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.scale(dpr, dpr);
+        ctx.globalCompositeOperation = 'source-over';
+
+        const w = cv.width / dpr;
+        const h = cv.height / dpr;
+
+        const fogGrad = ctx.createLinearGradient(0, 0, w, h);
+        fogGrad.addColorStop(0, 'rgb(232, 226, 217)');
+        fogGrad.addColorStop(1, 'rgb(221, 213, 201)');
+        ctx.fillStyle = fogGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = '#7A746B';
+        ctx.font = '11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('用指温涂抹此处，揭晓专属答案', w / 2, h / 2);
+
+        cv.style.transition = 'none';
+        cv.style.opacity = '1';
+        cv.style.pointerEvents = 'auto';
+      };
+
+      resetThermalCanvas();
+
+      const rub = (cx, cy) => {
+        if (revealed) return;
+        const b = cv.getBoundingClientRect();
+        const x = cx - b.left;
+        const y = cy - b.top;
+        ctx.globalCompositeOperation = 'destination-out';
+        const g = ctx.createRadialGradient(x, y, 5, x, y, 28);
+        g.addColorStop(0, 'rgba(0,0,0,1)');
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(x, y, 28, 0, Math.PI * 2);
+        ctx.fill();
+
+        strokeTicks++;
+        if (strokeTicks % 5 === 0) checkRevealProgress();
+      };
+
+      cv.addEventListener('mousedown', (e) => { rubbing = true; rub(e.clientX, e.clientY); });
+      window.addEventListener('mouseup', () => {
+        if (rubbing) { rubbing = false; checkRevealProgress(); }
+      });
+      cv.addEventListener('mousemove', (e) => { if (rubbing) rub(e.clientX, e.clientY); });
+      cv.addEventListener('touchstart', (e) => { rubbing = true; rub(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+      cv.addEventListener('touchmove', (e) => { if (rubbing) rub(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+      cv.addEventListener('touchend', () => {
+        if (rubbing) { rubbing = false; checkRevealProgress(); }
+      });
+
+      // 点击「↻ 换一张热敏纸」随机切换为另一句不同的语录并重铺雾层
+      $('nextQuoteBtn').addEventListener('click', () => {
+        sfx.playPop(580);
+        const candidates = [];
+        for (let i = 0; i < THERMAL_QUOTES.length; i++) {
+          if (i !== state.currentQuoteIdx) candidates.push(i);
+        }
+        state.currentQuoteIdx = candidates[Math.floor(Math.random() * candidates.length)];
+        resetThermalCanvas();
+        showToast('已换上新的热敏纸，快涂抹看看吧');
+      });
+
+      // 3. 条形码扫码核销
+      let barcodeResetTimer = null;
+      $('barcodeBox').addEventListener('click', () => {
+        clearTimeout(barcodeResetTimer);
+        sfx.playBeep();
+        const bar = $('laserBar');
+        bar.classList.remove('scanning');
+        void bar.offsetWidth;
+        bar.classList.add('scanning');
+        setTimeout(() => {
+          $('verifiedStamp').classList.add('stamped');
+          const txt = $('barcodeEggText');
+          txt.textContent = '✓ HAPPY BIRTHDAY · 12.20';
+          txt.classList.remove('text-[#9E988D]');
+          txt.classList.add('text-[#C84B3B]', 'font-bold');
+          barcodeResetTimer = setTimeout(() => {
+            $('verifiedStamp').classList.remove('stamped');
+            bar.classList.remove('scanning');
+            txt.textContent = '[ 点击条形码 · 扫码核销彩蛋 ]';
+            txt.classList.remove('text-[#C84B3B]', 'font-bold');
+            txt.classList.add('text-[#9E988D]');
+          }, 1700);
+        }, 260);
+      });
+
+      // 4. 粉丝上传照片转热敏点阵
+      $('uploadStubBtn').addEventListener('click', () => {
+        state.uploadTarget = 'stub';
+        $('photoUploadInput').click();
+      });
+
+      if (state.stubImg) applyStubPhoto();
+
+      // 5. 滑动撕票或直接下载高清存根 PNG
+      const track = $('stubTearTrack');
+      const thumb = $('stubTearThumb');
+      let dragging = false;
+      let startX = 0;
+
+      const triggerExport = () => {
+        sfx.playTear();
+        const fanName = $('fanNameInput').value.trim() || '兄棣伙';
+        exportFinalStubPNG(fanName);
+        setTimeout(() => {
+          thumb.style.transition = 'transform 0.25s ease';
+          thumb.style.transform = 'translateX(0px)';
+          setTimeout(() => { thumb.style.transition = ''; }, 260);
+        }, 450);
+      };
+
+      const onMove = (cx) => {
+        if (!dragging) return;
+        const maxD = track.clientWidth - thumb.clientWidth - 12;
+        const dx = Math.max(0, Math.min(cx - startX, maxD));
+        thumb.style.transform = `translateX(${dx}px)`;
+        if (dx >= maxD * 0.85) {
+          dragging = false;
+          thumb.style.transform = `translateX(${maxD}px)`;
+          triggerExport();
+        }
+      };
+
+      const onEnd = () => {
+        if (!dragging) return;
+        dragging = false;
+        thumb.style.transition = 'transform 0.25s ease';
+        thumb.style.transform = 'translateX(0px)';
+        setTimeout(() => { thumb.style.transition = ''; }, 260);
+      };
+
+      thumb.addEventListener('mousedown', (e) => { dragging = true; startX = e.clientX; });
+      window.addEventListener('mousemove', (e) => onMove(e.clientX));
+      window.addEventListener('mouseup', onEnd);
+      thumb.addEventListener('touchstart', (e) => { dragging = true; startX = e.touches[0].clientX; }, { passive: true });
+      window.addEventListener('touchmove', (e) => { if (dragging) onMove(e.touches[0].clientX); }, { passive: true });
+      window.addEventListener('touchend', onEnd);
+
+      $('exportStubBtn').addEventListener('click', triggerExport);
+    }
+
+    function applyStubPhoto() {
+      const wrap = $('stubPreviewWrap');
+      const canvas = $('stubPreviewCanvas');
+      if (!wrap || !canvas || !state.stubImg) return;
+      wrap.classList.remove('hidden');
+      wrap.classList.add('flex');
+      renderThermalPhoto(state.stubImg, canvas, state.stubMode);
+      requestAnimationFrame(() => {
+        wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      const modeBtn = $('stubModeBtn');
+      const clearBtn = $('stubClearBtn');
+      if (modeBtn && !modeBtn._bound) {
+        modeBtn._bound = true;
+        modeBtn.addEventListener('click', () => {
+          state.stubMode = state.stubMode === 'halftone' ? 'dither' : 'halftone';
+          renderThermalPhoto(state.stubImg, canvas, state.stubMode);
+          sfx.playPop(600);
+        });
+      }
+      if (clearBtn && !clearBtn._bound) {
+        clearBtn._bound = true;
+        clearBtn.addEventListener('click', () => {
+          state.stubImg = null;
+          wrap.classList.add('hidden');
+          wrap.classList.remove('flex');
+        });
+      }
+    }
+
+    /**
+     * ==================== 打印机出纸与撕票收集控制 ====================
+     */
+    function printVolume(volIdx) {
+      if (state.isBusy) return;
+      state.isBusy = true;
+      state.currentVol = volIdx;
+      state.maxUnlockedVol = Math.max(state.maxUnlockedVol, volIdx);
+      const isFirstFeed = state.feedCount === 0;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const feedMs = reduceMotion ? 80 : isFirstFeed ? 1900 : 620;
+      state.feedCount += 1;
+      try { localStorage.setItem('dylan28_feed_count', String(state.feedCount)); } catch (_) {}
+
+      $('introCard').classList.add('hidden');
+      $('activeWrap').classList.remove('hidden');
+      updateChapterNav();
+
+      const paper = $('activePaper');
+      const stage = $('receiptStage');
+      const body = $('receiptScrollBody');
+      const ledDot = $('ledDot');
+      const ledText = $('ledText');
+      const ledVolTag = $('ledVolTag');
+      const tearStrip = $('tearStrip');
+
+      paper.classList.toggle('warning-edges', volIdx === 4);
+      updateWallProjection(volIdx);
+
+      if (volIdx < 4) {
+        const v = VOLUMES[volIdx];
+        ledText.textContent = `${isFirstFeed ? 'PRINTING' : 'REPRINT'} · ${v.name}`;
+        ledVolTag.textContent = `${volIdx + 1}/4`;
+        $('tearVolLabel').textContent = `0${volIdx + 1} / 04`;
+        tearStrip.classList.remove('hidden');
+        body.innerHTML = renderVolumeHTML(volIdx);
+      } else {
+        ledText.textContent = 'PRINTING · 028 终极总账';
+        ledVolTag.textContent = '028';
+        tearStrip.classList.add('hidden');
+        body.innerHTML = renderFinalReceiptHTML();
+      }
+      body.scrollTop = 0;
+
+      // 首次完整出纸，后续快速切换
+      ledDot.classList.add('printing');
+      stage.classList.remove('flying-to-spike');
+      stage.classList.toggle('fast-feed', !isFirstFeed);
+      stage.classList.add('pre-feed');
+      sfx.playPrint(feedMs);
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          stage.classList.remove('pre-feed');
+        });
+      });
+
+      setTimeout(() => {
+        ledDot.classList.remove('printing');
+        if (volIdx < 4) {
+          const v = VOLUMES[volIdx];
+          ledText.textContent = `${v.years} · ${v.name}`;
+          bindVolumeInteractions(volIdx);
+        } else {
+          ledText.textContent = '28 YEARS · PRICELESS';
+          bindFinalInteractions();
+        }
+        state.isBusy = false;
+        updateChapterNav();
+        haptic(isFirstFeed ? [10, 35, 12] : 8);
+      }, feedMs + 100);
+    }
+
+    function tearCurrentVolume() {
+      if (state.isBusy || state.currentVol < 0 || state.currentVol >= 4) return;
+      state.isBusy = true;
+      sfx.playTear();
+
+      const stage = $('receiptStage');
+      stage.classList.add('flying-to-spike');
+
+      const volDone = state.currentVol;
+      if (!state.collectedVols.includes(volDone)) {
+        state.collectedVols.push(volDone);
+      }
+      updateChapterNav();
+
+      setTimeout(() => {
+        updateBrassSpikeStack();
+        const spike = $('brassSpikeSvg');
+        spike.classList.remove('spike-impale-pop');
+        void spike.offsetWidth;
+        spike.classList.add('spike-impale-pop');
+
+        state.isBusy = false;
+        printVolume(volDone + 1);
+      }, 560);
+    }
+
+    function updateBrassSpikeStack() {
+      const count = state.collectedVols.length;
+      $('spikeCountText').textContent = `${String(count).padStart(2, '0')}/04`;
+      const stack = $('spikePaperStack');
+      let svg = '';
+      for (let i = 0; i < count; i++) {
+        const y = 66 - i * 6.5;
+        const rot = (i % 2 === 0 ? -1 : 1) * (4 + i * 2.5);
+        svg += `
+          <g transform="translate(42, ${y}) rotate(${rot})">
+            <rect x="-21" y="-5" width="42" height="11" rx="1.5" fill="#FAF7F2" stroke="#C9C2B6" stroke-width="0.9"/>
+            <line x1="-14" y1="-1" x2="12" y2="-1" stroke="#9E988D" stroke-width="0.8"/>
+            <line x1="-14" y1="2.5" x2="6" y2="2.5" stroke="#C9C2B6" stroke-width="0.8"/>
+          </g>
+        `;
+      }
+      stack.innerHTML = svg;
+    }
+
+    /**
+     * ==================== 顶部虚线撕口横向滑动 ====================
+     */
+    (function setupTopTearStrip() {
+      const strip = $('tearStrip');
+      const prog = $('tearProgress');
+      let active = false;
+      let sx = 0;
+
+      const move = (cx) => {
+        if (!active || state.isBusy) return;
+        const pct = Math.max(0, Math.min(100, ((cx - sx) / (strip.clientWidth * 0.6)) * 100));
+        prog.style.width = pct + '%';
+        if (pct >= 88) {
+          active = false;
+          prog.style.width = '0%';
+          tearCurrentVolume();
+        }
+      };
+      const end = () => {
+        if (!active) return;
+        active = false;
+        prog.style.width = '0%';
+      };
+
+      strip.addEventListener('mousedown', (e) => { active = true; sx = e.clientX; });
+      window.addEventListener('mousemove', (e) => move(e.clientX));
+      window.addEventListener('mouseup', end);
+      strip.addEventListener('touchstart', (e) => { active = true; sx = e.touches[0].clientX; }, { passive: true });
+      window.addEventListener('touchmove', (e) => { if (active) move(e.touches[0].clientX); }, { passive: true });
+      window.addEventListener('touchend', end);
+      strip.addEventListener('click', () => {
+        if (!state.isBusy && state.currentVol >= 0 && state.currentVol < 4) tearCurrentVolume();
+      });
+    })();
+
+    /**
+     * ==================== 黄铜票针弹窗与导出 PNG ====================
+     */
+    $('brassSpikeBtn').addEventListener('click', () => {
+      if (state.collectedVols.length === 0) {
+        showToast('票针还是空的，先撕下第一卷足迹吧');
+        return;
+      }
+      const grid = $('spikeModalGrid');
+      grid.innerHTML = state.collectedVols.map((idx) => {
+        const v = VOLUMES[idx];
+        return `
+          <div class="bg-[#FAF7F2] rounded-xl p-4 border border-[#D4CDC2] shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono-r text-[10px] text-[#9E988D]">VOL.${v.vol} · ${v.years}</span>
+              <span class="text-xs font-semibold text-[#2B2926]">${v.name}</span>
+            </div>
+            <p class="text-[11px] text-[#6C6860] mb-3">${v.items.map(i => i.title).join(' / ')}</p>
+            <div class="flex gap-2">
+              <button type="button" data-view="${idx}" class="flex-1 py-2 rounded-lg text-[11px] bg-[#F3EEE5] text-[#2B2926] font-medium">重新阅读</button>
+              <button type="button" data-dl="${idx}" class="flex-1 py-2 rounded-lg text-[11px] bg-[#2B2926] text-[#FAF7F2] font-medium">保存 PNG</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-view]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          $('spikeModal').classList.add('hidden');
+          $('spikeModal').classList.remove('flex');
+          printVolume(Number(btn.dataset.view));
+        });
+      });
+      grid.querySelectorAll('[data-dl]').forEach((btn) => {
+        btn.addEventListener('click', () => exportVolumePNG(Number(btn.dataset.dl)));
+      });
+
+      $('spikeModal').classList.remove('hidden');
+      $('spikeModal').classList.add('flex');
+    });
+
+    $('closeSpikeModal').addEventListener('click', () => {
+      $('spikeModal').classList.add('hidden');
+      $('spikeModal').classList.remove('flex');
+    });
+
+    function wrapText(ctx, text, maxW) {
+      const lines = [];
+      let cur = '';
+      for (const ch of text) {
+        if (ctx.measureText(cur + ch).width > maxW && cur) {
+          lines.push(cur);
+          cur = ch;
+        } else {
+          cur += ch;
+        }
+      }
+      if (cur) lines.push(cur);
+      return lines;
+    }
+
+    function getExportIllustrationSVG(no) {
+      const markup = getIllustrationSVG(no);
+      const svgMatch = markup.match(/<svg[\s\S]*?<\/svg>/i);
+      if (!svgMatch) return '';
+      const defs = `
+        <defs>
+          <pattern id="halftoneLight" width="5" height="5" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1.15" fill="#2B2926" opacity="0.32"/>
+          </pattern>
+          <pattern id="halftoneMid" width="4" height="4" patternUnits="userSpaceOnUse">
+            <circle cx="1.8" cy="1.8" r="1.15" fill="#2B2926" opacity="0.58"/>
+          </pattern>
+          <pattern id="halftoneAccent" width="5" height="5" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1.2" fill="#C84B3B" opacity="0.45"/>
+          </pattern>
+        </defs>`;
+      return svgMatch[0]
+        .replace(/<svg\b/i, '<svg xmlns="http://www.w3.org/2000/svg"')
+        .replace(/(<svg\b[^>]*>)/i, `$1${defs}`);
+    }
+
+    async function loadSVGImage(svgMarkup) {
+      if (!svgMarkup) return null;
+      const blob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      try {
+        const image = new Image();
+        image.decoding = 'async';
+        await new Promise((resolve, reject) => {
+          image.onload = resolve;
+          image.onerror = reject;
+          image.src = url;
+        });
+        return image;
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    async function getIllustrationForExport(no) {
+      if (no === '001' && state.ch1Img) {
+        const photoCanvas = document.createElement('canvas');
+        renderThermalPhoto(state.ch1Img, photoCanvas, state.ch1Mode);
+        return photoCanvas;
+      }
+      return loadSVGImage(getExportIllustrationSVG(no));
+    }
+
+    function drawImageContain(ctx, image, x, y, width, height) {
+      if (!image) return;
+      const scale = Math.min(width / image.width, height / image.height);
+      const drawWidth = image.width * scale;
+      const drawHeight = image.height * scale;
+      ctx.drawImage(
+        image,
+        x + (width - drawWidth) / 2,
+        y + (height - drawHeight) / 2,
+        drawWidth,
+        drawHeight
+      );
+    }
+
+    function drawDashedRule(ctx, x1, x2, y, color = '#CFC7BA') {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([7, 7]);
+      ctx.beginPath();
+      ctx.moveTo(x1, y);
+      ctx.lineTo(x2, y);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function traceReceiptPaper(ctx, x, y, width, height) {
+      const tooth = 12;
+      const depth = 8;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x + width, y);
+      ctx.lineTo(x + width, y + height);
+      for (let cursor = x + width; cursor > x; cursor -= tooth) {
+        ctx.lineTo(Math.max(x, cursor - tooth / 2), y + height + depth);
+        ctx.lineTo(Math.max(x, cursor - tooth), y + height);
+      }
+      ctx.closePath();
+    }
+
+    async function exportReceiptPNG(volIdx, itemIdx) {
+      try {
+        const volume = VOLUMES[volIdx];
+        const item = volume && volume.items[itemIdx];
+        if (!item) throw new Error('Receipt item not found');
+        const illustration = await getIllustrationForExport(item.no);
+
+        const W = 720;
+        const H = 1320;
+        const scale = 1.5;
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = Math.round(W * scale);
+        canvas.height = Math.round(H * scale);
+        ctx.scale(scale, scale);
+        ctx.textBaseline = 'alphabetic';
+
+        const bg = ctx.createLinearGradient(0, 0, W, H);
+        bg.addColorStop(0, '#E7E0D6');
+        bg.addColorStop(1, '#DDD4C7');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.save();
+        ctx.shadowColor = 'rgba(84, 70, 52, 0.2)';
+        ctx.shadowBlur = 28;
+        ctx.shadowOffsetY = 14;
+        ctx.fillStyle = '#FAF7F2';
+        traceReceiptPaper(ctx, 50, 42, W - 100, H - 116);
+        ctx.fill();
+        ctx.restore();
+
+        const sideEdge = ctx.createLinearGradient(0, 42, 0, H - 74);
+        sideEdge.addColorStop(0, 'rgba(201, 74, 120, 0.52)');
+        sideEdge.addColorStop(1, 'rgba(134, 77, 255, 0.42)');
+        ctx.fillStyle = sideEdge;
+        ctx.fillRect(50, 42, 5, H - 116);
+        ctx.fillRect(W - 55, 42, 5, H - 116);
+
+        const left = 92;
+        const right = W - 92;
+        const center = W / 2;
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#8F6D32';
+        ctx.font = '700 12px monospace';
+        ctx.fillText('DYLAN WANG · BIRTHDAY ARCHIVE', center, 96);
+
+        ctx.fillStyle = '#2B2926';
+        ctx.font = 'bold 30px sans-serif';
+        ctx.fillText(`VOL.${volume.vol} · ${volume.name}`, center, 142);
+
+        ctx.fillStyle = '#6C6860';
+        ctx.font = '14px monospace';
+        ctx.fillText(`${volume.years}  /  RECEIPT EDITION`, center, 170);
+
+        drawDashedRule(ctx, left, right, 197);
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#9E988D';
+        ctx.font = '13px monospace';
+        ctx.fillText(`RECEIPT ${item.no} / 028`, left, 229);
+        ctx.textAlign = 'right';
+        ctx.fillText(`QTY ${item.qty}`, right, 229);
+
+        ctx.fillStyle = 'rgba(234, 228, 220, 0.34)';
+        ctx.fillRect(132, 255, W - 264, 220);
+        ctx.save();
+        ctx.strokeStyle = 'rgba(158, 152, 141, 0.58)';
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([6, 6]);
+        ctx.strokeRect(132, 255, W - 264, 220);
+        ctx.restore();
+        drawImageContain(ctx, illustration, 154, 268, W - 308, 194);
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#2B2926';
+        ctx.font = 'bold 35px sans-serif';
+        ctx.fillText(item.title, center, 526);
+
+        let y = 576;
+        ctx.fillStyle = '#2B2926';
+        ctx.font = 'bold 20px sans-serif';
+        wrapText(ctx, item.main, 530).forEach((line) => {
+          ctx.fillText(line, center, y);
+          y += 32;
+        });
+
+        y += 15;
+        ctx.fillStyle = '#6C6860';
+        ctx.font = '17px sans-serif';
+        wrapText(ctx, item.expand, 530).forEach((line) => {
+          ctx.fillText(line, center, y);
+          y += 29;
+        });
+
+        y += 24;
+        drawDashedRule(ctx, left, right, y);
+        y += 36;
+
+        const visibleMeta = item.meta.filter(([key, value]) => !(key === 'AMOUNT' && value === '0.00'));
+        visibleMeta.forEach(([key, value]) => {
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#9E988D';
+          ctx.font = '14px monospace';
+          ctx.fillText(key, left, y);
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#2B2926';
+          ctx.fillText(value, right, y);
+          y += 31;
+        });
+
+        y += 18;
+        drawDashedRule(ctx, left, right, y);
+        y += 36;
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#C84B3B';
+        ctx.font = '700 15px monospace';
+        ctx.fillText('28 YEARS · PRICELESS', center, y);
+        y += 27;
+        ctx.fillStyle = '#6C6860';
+        ctx.font = '15px sans-serif';
+        ctx.fillText('这一格人生，已经被认真收藏。', center, y);
+
+        const barcodeTop = H - 196;
+        drawDashedRule(ctx, left, right, barcodeTop - 28);
+        ctx.fillStyle = '#2B2926';
+        let barX = center - 170;
+        let barIndex = 0;
+        while (barX < center + 170) {
+          const barWidth = 2 + ((barIndex * 7 + Number(item.no)) % 4);
+          const gap = 3 + ((barIndex * 3 + Number(item.no)) % 3);
+          ctx.fillRect(barX, barcodeTop, barWidth, 48);
+          barX += barWidth + gap;
+          barIndex += 1;
+        }
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#6C6860';
+        ctx.font = '17px monospace';
+        ctx.fillText('1 99812 200000 6', center, barcodeTop + 78);
+        ctx.fillStyle = '#9E988D';
+        ctx.font = '12px monospace';
+        ctx.fillText('王鹤棣 · 28岁奇妙足迹 · 1998.12.20', center, H - 58);
+
+        const safeTitle = item.title.replace(/[\\/:*?"<>|]/g, '_');
+        const result = {
+          dataUrl: canvas.toDataURL('image/png'),
+          filename: `王鹤棣_足迹小票_${item.no}_${safeTitle}.png`,
+          title: `${item.no} · ${item.title}`,
+          width: canvas.width,
+          height: canvas.height
+        };
+        openExportPreview(result);
+        showToast(`第 ${item.no} 张小票已生成，可长按保存`);
+        return result;
+      } catch (error) {
+        showToast('单张小票生成失败，请稍后重试');
+        return null;
+      }
+    }
+
+    async function exportVolumePNG(volIdx) {
+      try {
+        const v = VOLUMES[volIdx];
+        const illustrationImages = await Promise.all(
+          v.items.map((item) => getIllustrationForExport(item.no))
+        );
+        const W = 700;
+        const H = 1770;
+        const scale = 1.5;
+        const pad = 74;
+        const c = document.createElement('canvas');
+        const ctx = c.getContext('2d');
+        c.width = Math.round(W * scale);
+        c.height = Math.round(H * scale);
+        ctx.scale(scale, scale);
+
+        ctx.fillStyle = '#EAE4DC';
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#FAF7F2';
+        ctx.fillRect(46, 46, W - 92, H - 92);
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#9E988D';
+        ctx.font = '18px monospace';
+        ctx.fillText(`VOL.${v.vol} / 04 · ${v.years}`, W / 2, 112);
+
+        ctx.fillStyle = '#2B2926';
+        ctx.font = 'bold 30px sans-serif';
+        ctx.fillText(`王鹤棣 · ${v.name}`, W / 2, 158);
+
+        let y = 215;
+        v.items.forEach((item, itemIndex) => {
+          ctx.strokeStyle = '#D4CDC2';
+          ctx.setLineDash([6, 6]);
+          ctx.beginPath();
+          ctx.moveTo(pad, y);
+          ctx.lineTo(W - pad, y);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          y += 42;
+
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#9E988D';
+          ctx.font = '15px monospace';
+          ctx.fillText(`RECEIPT ${item.no} / 028`, pad, y);
+          ctx.textAlign = 'right';
+          ctx.fillText(`QTY ${item.qty}${item.amt === '0.00' ? '' : ` · AMT ${item.amt}`}`, W - pad, y);
+          y += 38;
+
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#2B2926';
+          ctx.font = 'bold 23px sans-serif';
+          ctx.fillText(item.title, pad, y);
+          y += 36;
+
+          ctx.fillStyle = 'rgba(234, 228, 220, 0.3)';
+          ctx.fillRect(pad, y - 8, W - pad * 2, 146);
+          ctx.save();
+          ctx.strokeStyle = 'rgba(158, 152, 141, 0.5)';
+          ctx.setLineDash([5, 5]);
+          ctx.strokeRect(pad, y - 8, W - pad * 2, 146);
+          ctx.restore();
+          drawImageContain(ctx, illustrationImages[itemIndex], W / 2 - 125, y, 250, 130);
+          y += 158;
+
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#2B2926';
+          ctx.font = 'bold 19px sans-serif';
+          wrapText(ctx, item.main, W - pad * 2).forEach((line) => {
+            ctx.fillText(line, pad, y);
+            y += 30;
+          });
+          y += 6;
+
+          ctx.fillStyle = '#6C6860';
+          ctx.font = '17px sans-serif';
+          wrapText(ctx, item.expand, W - pad * 2).forEach((line) => {
+            ctx.fillText(line, pad, y);
+            y += 28;
+          });
+          y += 32;
+        });
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#9E988D';
+        ctx.font = '16px monospace';
+        ctx.fillText('王鹤棣 · 28岁奇妙足迹 · 1998.12.20', W / 2, H - 82);
+
+        const result = {
+          dataUrl: c.toDataURL('image/png'),
+          filename: `王鹤棣_28岁足迹_VOL${v.vol}_${v.name}.png`,
+          title: `VOL.${v.vol} · ${v.name}`,
+          width: c.width,
+          height: c.height
+        };
+        openExportPreview(result);
+        showToast('票面已生成，可长按图片保存');
+        return result;
+      } catch (e) {
+        showToast('图片生成失败，请稍后重试');
+        return null;
+      }
+    }
+
+    function exportFinalStubPNG(fanName) {
+      try {
+        const W = 720;
+        const H = state.stubImg ? 1240 : 1000;
+        const scale = 1.5;
+        const c = document.createElement('canvas');
+        const ctx = c.getContext('2d');
+        c.width = Math.round(W * scale);
+        c.height = Math.round(H * scale);
+        ctx.scale(scale, scale);
+
+        // 暖色燕麦背景
+        const bg = ctx.createLinearGradient(0, 0, W, H);
+        bg.addColorStop(0, '#EAE4DC');
+        bg.addColorStop(1, '#DFD7CC');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // 纸张本体
+        ctx.save();
+        ctx.shadowColor = 'rgba(96, 82, 62, 0.16)';
+        ctx.shadowBlur = 28;
+        ctx.shadowOffsetY = 12;
+        ctx.fillStyle = '#FAF7F2';
+        ctx.fillRect(66, 66, W - 132, H - 132);
+        ctx.restore();
+
+        // 两侧红紫预警边
+        const edge = ctx.createLinearGradient(0, 66, 0, H - 66);
+        edge.addColorStop(0, 'rgba(201, 74, 120, 0.54)');
+        edge.addColorStop(1, 'rgba(134, 77, 255, 0.58)');
+        ctx.fillStyle = edge;
+        ctx.fillRect(66, 66, 7, H - 132);
+        ctx.fillRect(W - 73, 66, 7, H - 132);
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#2B2926';
+        ctx.font = 'bold 30px sans-serif';
+        ctx.fillText('28岁生日足迹•专属存根', W / 2, 146);
+
+        ctx.fillStyle = '#6C6860';
+        ctx.font = '18px monospace';
+        ctx.fillText(`DYLAN WANG · 2026.12.20 · NO.${state.serialNo}`, W / 2, 186);
+
+        let y = 224;
+        if (state.stubImg) {
+          const pc = document.createElement('canvas');
+          renderThermalPhoto(state.stubImg, pc, state.stubMode);
+          const drawW = 280;
+          const drawH = Math.min(250, Math.round((pc.height / pc.width) * drawW));
+          ctx.drawImage(pc, (W - drawW) / 2, y, drawW, drawH);
+          y += drawH + 34;
+        } else {
+          y += 16;
+        }
+
+        ctx.strokeStyle = '#D4CDC2';
+        ctx.setLineDash([7, 6]);
+        ctx.beginPath();
+        ctx.moveTo(110, y);
+        ctx.lineTo(W - 110, y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        y += 52;
+
+        const rows = [
+          ['见证人 / HOLDER', fanName],
+          ['总计 / TOTAL', '28 YEARS / PRICELESS'],
+          ['找零 / CHANGE DUE', '更多好角色']
+        ];
+        rows.forEach(([k, v]) => {
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#9E988D';
+          ctx.font = '19px sans-serif';
+          ctx.fillText(k, 118, y);
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#2B2926';
+          ctx.font = 'bold 20px sans-serif';
+          ctx.fillText(v, W - 118, y);
+          y += 50;
+        });
+
+        // 印入当前随机显影出的王鹤棣语录
+        ctx.textAlign = 'center';
+        const quoteText = THERMAL_QUOTES[state.currentQuoteIdx];
+        y += 22;
+        ctx.fillStyle = '#2B2926';
+        ctx.font = '20px sans-serif';
+        wrapText(ctx, quoteText, W - 210).forEach((line) => {
+          ctx.fillText(line, W / 2, y);
+          y += 34;
+        });
+
+        // 底部条形码数字
+        ctx.fillStyle = '#6C6860';
+        ctx.font = '21px monospace';
+        ctx.fillText('1 99812 200000 6', W / 2, H - 104);
+
+        const result = {
+          dataUrl: c.toDataURL('image/png'),
+          filename: `28岁生日足迹_专属存根_${state.serialNo}.png`,
+          title: '28岁生日足迹 · 专属存根',
+          width: c.width,
+          height: c.height
+        };
+        openExportPreview(result);
+        showToast('专属存根已生成，可长按保存或分享');
+        return result;
+      } catch (e) {
+        showToast('图片生成失败，请稍后重试');
+        return null;
+      }
+    }
+
+    /**
+     * ==================== 全局事件绑定 ====================
+     */
+    $('soundToggle').textContent = sfx.enabled ? '声音 开' : '声音 关';
+
+    document.querySelectorAll('[data-chapter]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const index = Number(button.dataset.chapter);
+        if (state.isBusy || index > state.maxUnlockedVol || index === state.currentVol) return;
+        haptic();
+        printVolume(index);
+      });
+    });
+
+    $('introStartBtn').addEventListener('click', () => {
+      haptic(10);
+      printVolume(0);
+    });
+
+    $('printBtn').addEventListener('click', () => {
+      if (state.currentVol === -1) {
+        printVolume(0);
+      } else if (state.currentVol < 4) {
+        tearCurrentVolume();
+      } else {
+        printVolume(4);
+      }
+    });
+
+    $('soundToggle').addEventListener('click', () => {
+      sfx.enabled = !sfx.enabled;
+      $('soundToggle').textContent = sfx.enabled ? '声音 开' : '声音 关';
+      try { localStorage.setItem('dylan28_sound', sfx.enabled ? '1' : '0'); } catch (_) {}
+      showToast(sfx.enabled ? '已开启纸张音效' : '已切换为静音');
+    });
+
+    $('closeExportModal').addEventListener('click', closeExportPreview);
+    $('exportModal').addEventListener('click', (event) => {
+      if (event.target === $('exportModal')) closeExportPreview();
+    });
+    $('shareExportBtn').addEventListener('click', shareCurrentExport);
+    $('downloadExportBtn').addEventListener('click', () => {
+      setTimeout(() => showToast('若未自动下载，请长按预览图保存'), 350);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeExportPreview();
+    });
+
+    $('photoUploadInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      showToast('正在将照片转换成点阵…');
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            if (state.uploadTarget === 'ch1') {
+              state.ch1Img = img;
+              applyCh1Photo();
+              showToast('001 插图已转为热敏网点效果');
+            } else if (state.uploadTarget === 'stub') {
+              state.stubImg = img;
+              applyStubPhoto();
+              showToast('照片已转为热敏点阵插画');
+            }
+          } catch (error) {
+            showToast('照片转换失败，请换一张 JPG 或 PNG 图片');
+          }
+        };
+        img.onerror = () => showToast('无法读取这张照片，请换一张 JPG 或 PNG 图片');
+        img.src = ev.target.result;
+      };
+      reader.onerror = () => showToast('照片读取失败，请重新选择');
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    });
+  </script>
+</body>
+</html>
