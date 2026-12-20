@@ -2291,7 +2291,7 @@
 
       master.gain.cancelScheduledValues(ctx.currentTime);
       master.gain.setValueAtTime(master.gain.value, ctx.currentTime);
-      master.gain.linearRampToValueAtTime(0.62, ctx.currentTime + 1.0);
+      master.gain.linearRampToValueAtTime(0.85, ctx.currentTime + 1.0);
 
       scheduler();
       timer = setInterval(scheduler, 50);
